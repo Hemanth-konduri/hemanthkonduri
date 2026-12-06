@@ -14,29 +14,16 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ABOUT_CAPABILITIES,
-  ABOUT_VALUES,
   CapabilityItem,
   SITE_INFO,
 } from "@/data/portfolio";
+import { ApproachValues } from "./ApproachValues";
 import { useSiteContext } from "./SmoothScrollProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const EASE = [0.53, 0, 0.44, 1] as const;
 const HERO_WORDS = ["Living", "and", "breathing", "code", "&", "design"];
-const APPROACH =
-  "Always curious, always shipping, enjoying every step of engineering. Even the debugging hours.";
-const BUILD_LOOP = [
-  { step: "01", title: "Architect", note: "Clear data models, types & APIs" },
-  { step: "02", title: "Animate", note: "60fps GSAP + Lenis motion UI" },
-  { step: "03", title: "Ship", note: "Measured, accessible, production-ready" },
-] as const;
-const VALUE_TITLES = [
-  "Systems First",
-  "Readable by Design",
-  "Speed & Iteration",
-  "Endless Curiosity",
-] as const;
 const PORTRAIT_TAGS = ["Full-stack", "Clean APIs", "Interactive UI"];
 
 const STUDENT_SNAPSHOT = [
@@ -477,8 +464,6 @@ function CapabilityList() {
 export function AboutClient() {
   const { setHeaderTheme } = useSiteContext();
   const rootRef = useRef<HTMLDivElement>(null);
-  const darkSectionRef = useRef<HTMLElement>(null);
-  const approachRef = useRef<HTMLHeadingElement>(null);
 
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -488,79 +473,7 @@ export function AboutClient() {
 
   useEffect(() => {
     setHeaderTheme("dark");
-
-    const ctx = gsap.context(() => {
-      if (darkSectionRef.current) {
-        ScrollTrigger.create({
-          trigger: darkSectionRef.current,
-          start: "top 80px",
-          end: "bottom 80px",
-          onEnter: () => setHeaderTheme("light"),
-          onEnterBack: () => setHeaderTheme("light"),
-          onLeaveBack: () => setHeaderTheme("dark"),
-        });
-      }
-
-      if (approachRef.current) {
-        gsap.to(".approach-word", {
-          opacity: 1,
-          stagger: 0.12,
-          ease: "none",
-          scrollTrigger: {
-            trigger: approachRef.current,
-            start: "top 80%",
-            end: "bottom 50%",
-            scrub: true,
-          },
-        });
-      }
-    }, rootRef);
-
-    return () => ctx.revert();
   }, [setHeaderTheme]);
-
-  useLayoutEffect(() => {
-    const darkEl = darkSectionRef.current;
-    if (!darkEl || reducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".loop-pill",
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".loop-grid",
-            start: "top 82%",
-            once: true,
-          },
-        }
-      );
-
-      gsap.fromTo(
-        ".value-card",
-        { opacity: 0, y: 28 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".values-grid",
-            start: "top 80%",
-            once: true,
-          },
-        }
-      );
-    }, darkEl);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
 
   return (
     <div
@@ -736,96 +649,7 @@ export function AboutClient() {
       </section>
 
       {/* ===== 05 APPROACH & VALUES (DARK BAND) ===== */}
-      <section
-        ref={darkSectionRef}
-        className="rounded-[20px] bg-[#18231d] px-5 py-20 text-[#fafafa] md:px-10 md:py-28"
-      >
-        <div className="mx-auto max-w-[1440px]">
-          <div className="grid grid-cols-1 gap-10 border-b border-[#fafafa]/15 pb-16 md:grid-cols-12 md:pb-20">
-            <div className="md:col-span-4">
-              <div className="md:sticky md:top-32">
-                <p className="type-meta uppercase tracking-widest text-[#bfdb39]">
-                  Approach
-                </p>
-                <p className="type-body mt-3 max-w-[260px] text-[#fafafa]/60">
-                  How I take an idea from first wireframe to deployed code.
-                </p>
-              </div>
-            </div>
-
-            <div className="md:col-span-8">
-              <h3 ref={approachRef} className="type-h3 text-[#fafafa]">
-                {APPROACH.split(" ").map((word, i) => (
-                  <span
-                    key={`${word}-${i}`}
-                    className="approach-word mr-[0.25em] inline-block opacity-25"
-                  >
-                    {word}
-                  </span>
-                ))}
-              </h3>
-
-              {/* 3-step build loop */}
-              <div className="loop-grid mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-                {BUILD_LOOP.map((item) => (
-                  <div
-                    key={item.step}
-                    className="loop-pill rounded-[16px] border border-[#fafafa]/12 bg-[#fafafa]/[0.04] p-5 transition-colors duration-300 hover:border-[#bfdb39]/45"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="type-meta font-medium text-[#bfdb39]">
-                        {item.step}
-                      </span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#bfdb39]" />
-                    </div>
-                    <p className="type-h5 mt-3 text-[#fafafa]">{item.title}</p>
-                    <p className="type-meta mt-1.5 text-[#fafafa]/65">
-                      {item.note}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-10 pt-16 md:grid-cols-12 md:pt-20">
-            <div className="md:col-span-4">
-              <div className="md:sticky md:top-32">
-                <p className="type-meta uppercase tracking-widest text-[#bfdb39]">
-                  Values
-                </p>
-                <h4 className="type-h4 mt-2 text-[#fafafa]">
-                  Principles behind every commit
-                </h4>
-              </div>
-            </div>
-
-            <div className="values-grid grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-8">
-              {ABOUT_VALUES.map((val, idx) => (
-                <article
-                  key={val}
-                  className="value-card group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[#fafafa]/12 bg-[#fafafa]/[0.04] p-6 transition-colors duration-500 hover:border-[#bfdb39]/60 hover:bg-[#fafafa]/[0.07] md:p-7"
-                >
-                  <span className="absolute left-0 top-0 h-[2px] w-0 bg-[#bfdb39] transition-all duration-500 group-hover:w-full" />
-
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="type-meta font-medium text-[#bfdb39]">
-                      0{idx + 1}
-                    </span>
-                    <span className="type-micro rounded-full border border-[#fafafa]/15 px-2.5 py-1 uppercase tracking-wider text-[#fafafa]/70 transition-colors duration-300 group-hover:border-[#bfdb39]/50 group-hover:text-[#bfdb39]">
-                      {VALUE_TITLES[idx] ?? "Principle"}
-                    </span>
-                  </div>
-
-                  <p className="type-h5 mt-8 text-[#fafafa] transition-transform duration-500 group-hover:translate-x-1">
-                    {val}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <ApproachValues reducedMotion={reducedMotion} />
     </div>
   );
 }
