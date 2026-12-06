@@ -14,14 +14,7 @@ Personal developer portfolio built with **Next.js 16 (App Router)**, **React 19*
    ```bash
    npm install
    ```
-2. Copy `.env.example` to `.env.local` and fill in your credentials:
-   ```env
-   DATABASE_URL="postgresql://..."
-   GMAIL_USER="your-gmail@gmail.com"
-   GMAIL_APP_PASSWORD="xxxx xxxx xxxx xxxx"
-   CONTACT_NOTIFY_EMAIL="your-gmail@gmail.com"
-   ```
-3. Run the development server:
+2. Run the development server:
    ```bash
    npm run dev
    ```
