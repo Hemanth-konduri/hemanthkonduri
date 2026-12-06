@@ -1074,7 +1074,10 @@ export function WorksClient() {
                     rel="noopener noreferrer"
                     className="type-meta group inline-flex items-center gap-2 rounded-full bg-[#18231d] px-4 py-2 text-[#fafafa] transition-colors duration-200 hover:bg-[#bfdb39] hover:text-[#18231d] md:px-5 md:py-2.5"
                   >
-                    <span>Visit Live Website</span>
+                    <span>
+                      <span className="sm:hidden">Live Site</span>
+                      <span className="hidden sm:inline">Visit Live Website</span>
+                    </span>
                     <svg
                       viewBox="0 0 16 16"
                       fill="none"

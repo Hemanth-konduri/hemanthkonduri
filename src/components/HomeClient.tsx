@@ -152,7 +152,12 @@ export function HomeClient() {
       const track = trackRef.current;
       if (sec3 && track) {
         const distance = () =>
-          Math.max(0, track.scrollWidth - window.innerWidth + 120);
+          Math.max(
+            0,
+            track.scrollWidth -
+              window.innerWidth +
+              (window.innerWidth < 768 ? 40 : 120)
+          );
 
         gsap.to(track, {
           x: () => -distance(),
@@ -387,7 +392,7 @@ export function HomeClient() {
   const overlayWords = SITE_INFO.heroSubtext.split(" ");
   const stageStyle = reducedMotion
     ? undefined
-    : { height: `${HERO_SCROLL_VH + 200}vh` };
+    : { height: `${HERO_SCROLL_VH + 200}svh` };
 
   return (
     <div ref={rootRef} className="relative text-[#18231d]">
@@ -443,7 +448,7 @@ export function HomeClient() {
             )}
 
             {/* Headline with layout slot for the portrait */}
-            <h1 className="relative z-10 mx-auto my-auto w-full max-w-[1440px] text-[clamp(52px,11.5vw,200px)] font-normal leading-[0.9] tracking-[-0.045em] text-[#17231d]">
+            <h1 className="relative z-10 mx-auto my-auto w-full max-w-[1440px] text-[clamp(42px,11.2vw,200px)] font-normal leading-[0.9] tracking-[-0.045em] text-[#17231d]">
               <span className="hero-line1 block overflow-hidden py-[0.05em]">
                 <motion.span
                   className="block"
@@ -506,7 +511,7 @@ export function HomeClient() {
                   <span>Scroll</span>
                 </button>
 
-                <div className="flex items-center gap-6">
+                <div className="flex items-center gap-3.5 sm:gap-6">
                   <InkLink href="/works">Works</InkLink>
                   <InkLink href="/contact">Contact</InkLink>
                   <InkLink href="/resume">Resume</InkLink>
@@ -561,7 +566,7 @@ export function HomeClient() {
           id="section02"
           ref={section02Ref}
           className={`relative z-[4] w-full bg-[#18231d] text-[#fafafa] ${
-            reducedMotion ? "" : "-mt-[100vh]"
+            reducedMotion ? "" : "-mt-[100svh]"
           }`}
         >
           <div className="mx-auto w-full max-w-[1440px] px-5 pt-[24vh] md:px-10">

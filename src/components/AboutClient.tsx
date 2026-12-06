@@ -433,7 +433,7 @@ function CapabilityList() {
                   open ? "scale-y-100" : "scale-y-0"
                 }`}
               />
-              <span className="flex items-center gap-6 px-6 py-6 md:px-10 md:py-8">
+              <span className="flex items-center gap-4 px-5 py-5 md:gap-6 md:px-10 md:py-8">
                 <span
                   className={`type-meta w-8 shrink-0 transition-colors duration-500 ${
                     open ? "text-[#bfdb39]" : "text-[#5c5c5c]"
@@ -457,7 +457,7 @@ function CapabilityList() {
                     transition={{ duration: 0.5, ease: EASE }}
                     className="block overflow-hidden"
                   >
-                    <span className="type-body block max-w-[640px] pb-8 pl-[4.5rem] pr-6 text-[#fafafa]/75 md:pb-10 md:pl-[6rem]">
+                    <span className="type-body block max-w-[640px] pb-6 pl-14 pr-5 text-[#fafafa]/75 md:pb-10 md:pl-[6rem] md:pr-6">
                       {cap.description}
                     </span>
                   </motion.span>

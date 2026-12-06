@@ -106,17 +106,19 @@ export function Footer() {
   return (
     <footer
       id="contact-footer"
-      className="fixed inset-x-0 bottom-0 z-0 flex h-[100vh] min-h-[640px] flex-col justify-between bg-[#1a5241] px-5 pb-6 pt-24 text-[#fafafa] md:px-10 md:pb-8 md:pt-28 print:hidden"
+      data-lenis-prevent
+      className="fixed inset-x-0 bottom-0 z-0 flex h-[100svh] min-h-[600px] flex-col justify-between overflow-y-auto bg-[#1a5241] px-5 pt-20 pb-5 text-[#fafafa] md:overflow-visible md:px-10 md:pt-28 md:pb-8 print:hidden"
     >
       {/* Top status bar */}
-      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 border-b border-[#fafafa]/15 pb-5">
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-[#fafafa]/18 bg-[#18231d]/45 px-4 py-1.5">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 border-b border-[#fafafa]/15 pb-4 md:gap-4 md:pb-5">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#fafafa]/18 bg-[#18231d]/45 px-3.5 py-1.5 md:gap-2.5 md:px-4">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#bfdb39] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#bfdb39]" />
           </span>
           <span className="type-meta text-[#fafafa]/90">
-            Open to SWE Internships &amp; Collaborations
+            Open to SWE Internships
+            <span className="hidden sm:inline"> &amp; Collaborations</span>
           </span>
         </div>
 
@@ -145,19 +147,19 @@ export function Footer() {
       </div>
 
       {/* Main architectural split */}
-      <div className="mx-auto my-auto grid w-full max-w-[1440px] grid-cols-1 items-end gap-8 py-6 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto my-auto grid w-full max-w-[1440px] grid-cols-1 items-end gap-5 py-4 lg:grid-cols-12 lg:gap-12 lg:py-6">
         <div className="lg:col-span-7">
           <p className="type-meta uppercase tracking-widest text-[#bfdb39]">
             Hemanth · Full-Stack &amp; Motion UI
           </p>
-          <h2 className="type-h2 mt-3 max-w-[740px] text-[#fafafa]">
+          <h2 className="mt-2 max-w-[740px] text-[clamp(26px,4.9vw,70px)] font-normal leading-[1.08] tracking-[-0.04em] text-[#fafafa] md:mt-3">
             Have a role or product idea worth building together?
           </h2>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-2.5 md:mt-7 md:gap-3">
             <Link
               href="/contact"
-              className="type-meta inline-flex items-center gap-2.5 rounded-full bg-[#bfdb39] px-5 py-3 font-medium text-[#18231d] transition-transform duration-200 hover:-translate-y-0.5"
+              className="type-meta inline-flex items-center gap-2.5 rounded-full bg-[#bfdb39] px-4 py-2.5 font-medium text-[#18231d] transition-transform duration-200 hover:-translate-y-0.5 md:px-5 md:py-3"
             >
               <span>Start a conversation</span>
               <svg viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5" aria-hidden="true">
@@ -173,7 +175,7 @@ export function Footer() {
 
             <a
               href={`mailto:${SITE_INFO.email}`}
-              className="type-meta rounded-full border border-[#fafafa]/25 px-5 py-3 text-[#fafafa] transition-colors hover:border-[#bfdb39] hover:text-[#bfdb39]"
+              className="type-meta rounded-full border border-[#fafafa]/25 px-4 py-2.5 text-[#fafafa] transition-colors hover:border-[#bfdb39] hover:text-[#bfdb39] md:px-5 md:py-3"
             >
               {SITE_INFO.email}
             </a>
@@ -183,7 +185,7 @@ export function Footer() {
               onClick={handleCopy}
               aria-label="Copy email address"
               aria-live="polite"
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-3 type-meta transition-all duration-200 ${
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2.5 type-meta transition-all duration-200 md:px-4 md:py-3 ${
                 copied
                   ? "bg-[#bfdb39] text-[#18231d]"
                   : "bg-[#18231d]/60 text-[#fafafa]/90 hover:bg-[#bfdb39] hover:text-[#18231d]"
@@ -229,8 +231,8 @@ export function Footer() {
         </div>
 
         {/* Navigation & Socials Bento Card */}
-        <div className="rounded-[20px] border border-[#fafafa]/15 bg-[#18231d]/75 p-6 backdrop-blur-sm md:p-7 lg:col-span-5">
-          <div className="grid grid-cols-2 gap-6">
+        <div className="rounded-[20px] border border-[#fafafa]/15 bg-[#18231d]/75 p-4 backdrop-blur-sm md:p-7 lg:col-span-5">
+          <div className="grid grid-cols-2 gap-4 md:gap-6">
             <div>
               <p className="type-micro uppercase tracking-widest text-[#bfdb39]">
                 Navigation
@@ -268,7 +270,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-6 border-t border-[#fafafa]/12 pt-5">
+          <div className="mt-4 border-t border-[#fafafa]/12 pt-4 md:mt-6 md:pt-5">
             <p className="type-micro uppercase tracking-widest text-[#fafafa]/55">
               Connect
             </p>

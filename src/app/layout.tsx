@@ -55,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {/* Spacer revealing fixed curtain Footer underneath */}
           <div
             aria-hidden="true"
-            className="pointer-events-none relative z-[1] h-[100vh] min-h-[620px] print:hidden"
+            className="pointer-events-none relative z-[1] h-[100svh] min-h-[600px] print:hidden"
           />
           <Footer />
         </SmoothScrollProvider>

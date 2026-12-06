@@ -725,7 +725,8 @@ export function CertificatesSection() {
               {/* Redesigned Spacious Popup Card */}
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full rounded-[28px] bg-[#ffffff] p-4 shadow-2xl md:p-6"
+                data-lenis-prevent
+                className="relative max-h-[82svh] w-full overflow-y-auto rounded-[28px] bg-[#ffffff] p-4 shadow-2xl md:max-h-[86vh] md:p-6"
               >
                 <div
                   className="rounded-[20px] p-6 md:p-10"

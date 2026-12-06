@@ -325,48 +325,58 @@ export function Header() {
       {/* Mobile navigation drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.35, ease: [0.67, 0, 0.39, 1] }}
-            className="fixed inset-x-4 top-20 z-30 rounded-[20px] bg-[#18231d] p-6 text-[#fafafa] shadow-2xl md:hidden"
-          >
-            <div className="flex flex-col gap-3">
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`type-h5 rounded-xl px-3 py-2 transition-colors ${
-                    pathname === item.href
-                      ? "text-[#bfdb39]"
-                      : "text-[#fafafa] hover:text-[#bfdb39]"
-                  }`}
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 z-20 bg-[#18231d]/40 backdrop-blur-[2px] md:hidden"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.35, ease: [0.67, 0, 0.39, 1] }}
+              className="fixed inset-x-4 top-20 z-30 rounded-[20px] bg-[#18231d] p-6 text-[#fafafa] shadow-2xl md:hidden"
+            >
+              <div className="flex flex-col gap-3">
+                {NAV_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`type-h5 rounded-xl px-3 py-2 transition-colors ${
+                      pathname === item.href
+                        ? "text-[#bfdb39]"
+                        : "text-[#fafafa] hover:text-[#bfdb39]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openQuickInfo();
+                  }}
+                  className="type-h5 cursor-pointer rounded-xl px-3 py-2 text-left text-[#fafafa] hover:text-[#bfdb39]"
                 >
-                  {item.label}
+                  Quick info
+                </button>
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="mt-2 flex cursor-pointer items-center justify-between rounded-full bg-[#bfdb39] px-5 py-3 type-body text-[#18231d]"
+                >
+                  <span>Contact</span>
+                  <span>→</span>
                 </Link>
-              ))}
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  openQuickInfo();
-                }}
-                className="type-h5 cursor-pointer rounded-xl px-3 py-2 text-left text-[#fafafa] hover:text-[#bfdb39]"
-              >
-                Quick info
-              </button>
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-2 flex cursor-pointer items-center justify-between rounded-full bg-[#bfdb39] px-5 py-3 type-body text-[#18231d]"
-              >
-                <span>Contact</span>
-                <span>→</span>
-              </Link>
-            </div>
-          </motion.div>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </MotionConfig>
