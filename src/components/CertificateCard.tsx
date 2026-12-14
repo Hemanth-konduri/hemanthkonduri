@@ -126,7 +126,7 @@ export function CertificateCard({
         }}
         onMouseEnter={onHoverStart}
         onMouseLeave={onHoverEnd}
-        className="group block w-full cursor-pointer rounded-[22px] border border-[#18231d]/[0.07] bg-[#ffffff] p-3 text-left shadow-[0_20px_48px_rgba(24,35,29,0.08),0_4px_12px_rgba(24,35,29,0.04)] transition-shadow duration-300 hover:shadow-[0_26px_60px_rgba(24,35,29,0.13)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a5241] md:cursor-none md:p-3.5"
+        className="group block w-full cursor-pointer rounded-[22px] border border-[#18231d]/[0.07] bg-[#ffffff] p-3 text-left shadow-[0_12px_28px_rgba(24,35,29,0.08)] transition-shadow duration-300 hover:shadow-[0_20px_42px_rgba(24,35,29,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a5241] md:cursor-none md:p-3.5"
       >
         {/* Tinted Inner Panel */}
         <div

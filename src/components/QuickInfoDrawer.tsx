@@ -138,7 +138,7 @@ function DrawerContent({
                 alt="Hemanth portrait"
                 fill
                 sizes="56px"
-                className="object-cover"
+                className="object-cover object-[50%_23%] scale-150"
               />
             </div>
 

@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <QuickInfoDrawer />
           {/* Main sliding card surface (z-3) sitting above fixed Footer (z-0) */}
-          <div className="relative z-[3] rounded-b-[28px] shadow-[0_24px_60px_rgba(0,0,0,0.28)] print:rounded-none print:shadow-none">
+          <div className="relative z-[3] rounded-b-[28px] shadow-[0_12px_28px_rgba(0,0,0,0.2)] print:rounded-none print:shadow-none">
             <main>{children}</main>
           </div>
           {/* Spacer revealing fixed curtain Footer underneath */}

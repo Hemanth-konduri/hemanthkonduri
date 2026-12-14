@@ -166,7 +166,7 @@ export function HomeClient() {
             trigger: sec3,
             start: "top top",
             end: "bottom bottom",
-            scrub: 0.9,
+            scrub: true,
             invalidateOnRefresh: true,
           },
         });
@@ -362,7 +362,7 @@ export function HomeClient() {
         {
           xPercent: -28,
           ease: "none",
-          scrollTrigger: { trigger: ".mq", start: "top bottom", end: "bottom top", scrub: 0.8 },
+          scrollTrigger: { trigger: ".mq", start: "top bottom", end: "bottom top", scrub: true },
         }
       );
       gsap.fromTo(
@@ -371,7 +371,7 @@ export function HomeClient() {
         {
           xPercent: 0,
           ease: "none",
-          scrollTrigger: { trigger: ".mq", start: "top bottom", end: "bottom top", scrub: 0.8 },
+          scrollTrigger: { trigger: ".mq", start: "top bottom", end: "bottom top", scrub: true },
         }
       );
     }, root);
@@ -441,7 +441,7 @@ export function HomeClient() {
                   fill
                   priority
                   sizes="100vw"
-                  className="hero-photo-img object-cover object-[50%_22%] will-change-transform"
+                  className="hero-photo-img object-cover object-[50%_25%] will-change-transform"
                 />
                 <span className="hero-shade absolute inset-0 bg-gradient-to-t from-[#18231d]/85 via-[#18231d]/40 to-[#18231d]/25 opacity-0" />
               </div>
@@ -485,7 +485,7 @@ export function HomeClient() {
                       fill
                       priority
                       sizes="320px"
-                      className="object-cover object-[50%_22%]"
+                      className="object-cover object-[50%_25%]"
                     />
                   )}
                 </span>

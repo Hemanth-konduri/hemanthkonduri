@@ -459,7 +459,7 @@ function LabBand({ reducedMotion }: { reducedMotion: boolean }) {
               start: "top top",
               end: () => `+=${dist()}`,
               pin: true,
-              scrub: 1,
+              scrub: true,
               anticipatePin: 1,
               invalidateOnRefresh: true,
               onUpdate: (self) => {
@@ -475,7 +475,7 @@ function LabBand({ reducedMotion }: { reducedMotion: boolean }) {
             trigger: discRef.current,
             start: "top bottom",
             end: "bottom top",
-            scrub: 1,
+            scrub: true,
           };
           gsap.fromTo(".disc-a", { xPercent: 0 }, { xPercent: -25, ease: "none", scrollTrigger: st });
           gsap.fromTo(".disc-b", { xPercent: -25 }, { xPercent: 0, ease: "none", scrollTrigger: st });
@@ -831,7 +831,7 @@ export function WorksClient() {
           trigger: stage,
           start: "top top",
           end: "bottom bottom",
-          scrub: 1.1,
+          scrub: true,
           invalidateOnRefresh: true,
         },
       });

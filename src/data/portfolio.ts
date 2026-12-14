@@ -79,12 +79,9 @@ export const SITE_INFO = {
   heroSubtext:
     "3rd-year CS student building scalable web apps & motion-driven UI",
   heroRoleCaption: "Developer / UI engineer",
-  heroPortrait:
-    "https://framerusercontent.com/images/FjHT4pcgeHQXiJWtiHF7nTmlb2E.webp",
-  footerPortrait:
-    "https://framerusercontent.com/images/IcZHZATtnSoQVRs6mNCkK5ygPk.png?width=584&height=584",
-  aboutPortrait:
-    "https://framerusercontent.com/images/lzmutSDI70JQrtrihk8ey88zs.jpg?width=1067&height=1600",
+  heroPortrait: "/portfolio image.png",
+  footerPortrait: "/portfolio image.png",
+  aboutPortrait: "/portfolio image.png",
   reelVideo:
     "https://framerusercontent.com/assets/nkMLRFn5SpFptEj8CoBM6JrYM34.mp4",
   resumeOrTemplateUrl: "/works",

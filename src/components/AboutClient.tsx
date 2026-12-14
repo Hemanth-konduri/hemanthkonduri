@@ -589,7 +589,7 @@ export function AboutClient() {
                   alt="Hemanth developer portrait"
                   fill
                   sizes="(max-width: 768px) 100vw, 420px"
-                  className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.04]"
+                  className="object-cover object-[50%_20%] transition-transform duration-[1200ms] group-hover:scale-[1.04]"
                 />
               </div>
               <div className="absolute -right-2 bottom-10 flex flex-col items-end gap-2 md:-right-6">

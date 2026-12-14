@@ -231,7 +231,7 @@ export function Footer() {
         </div>
 
         {/* Navigation & Socials Bento Card */}
-        <div className="rounded-[20px] border border-[#fafafa]/15 bg-[#18231d]/75 p-4 backdrop-blur-sm md:p-7 lg:col-span-5">
+        <div className="rounded-[20px] border border-[#fafafa]/15 bg-[#18231d]/92 p-4 md:p-7 lg:col-span-5">
           <div className="grid grid-cols-2 gap-4 md:gap-6">
             <div>
               <p className="type-micro uppercase tracking-widest text-[#bfdb39]">

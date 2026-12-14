@@ -31,7 +31,6 @@ const CONTACT_IMAGES = [
     src: "https://framerusercontent.com/images/cCGilJr9mhid0I2gKBqI36owCUM.jpg?width=5760&height=3840",
     alt: "Tablet interface engineering",
   },
-  { src: SITE_INFO.aboutPortrait, alt: "Developer portrait" },
 ];
 
 // Edit these to match you.
@@ -374,7 +373,7 @@ export function ContactClient() {
                     fill
                     priority
                     sizes="120px"
-                    className="object-cover"
+                    className="object-cover object-[50%_24%]"
                   />
                 </motion.span>
               </AnimatePresence>

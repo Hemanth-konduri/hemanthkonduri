@@ -50,13 +50,12 @@ export function SmoothScrollProvider({
   // Initialize Lenis and sync with GSAP ScrollTrigger
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.25,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.6,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.5,
     });
 
     lenisRef.current = lenis;
@@ -91,6 +90,7 @@ export function SmoothScrollProvider({
     const timer = setTimeout(() => {
       ScrollTrigger.refresh();
     }, 120);
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);

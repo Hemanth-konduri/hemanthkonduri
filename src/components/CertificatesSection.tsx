@@ -239,14 +239,21 @@ export function CertificatesSection() {
       }
     }
 
-    setBoardSize({ width, height });
-    setConnectors(nextPaths);
+    setBoardSize((prev) =>
+      prev.width === width && prev.height === height ? prev : { width, height }
+    );
+    setConnectors((prev) =>
+      prev.length === nextPaths.length &&
+      prev.every((p, i) => p.d === nextPaths[i].d)
+        ? prev
+        : nextPaths
+    );
     if (panWrapperRef.current) {
       const needed = Math.max(
         0,
         panWrapperRef.current.scrollHeight - window.innerHeight + 56
       );
-      setPanDistance(needed);
+      setPanDistance((prev) => (Math.abs(prev - needed) > 2 ? needed : prev));
     }
   }, [isMobile]);
 
@@ -259,14 +266,17 @@ export function CertificatesSection() {
     const board = boardRef.current;
     if (!board) return () => cancelAnimationFrame(raf);
 
+    let refreshTimer: number | undefined;
     const observer = new ResizeObserver(() => {
       computeConnectors();
-      ScrollTrigger.refresh();
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 80);
     });
     observer.observe(board);
 
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(refreshTimer);
       observer.disconnect();
     };
   }, [computeConnectors]);
@@ -305,6 +315,47 @@ export function CertificatesSection() {
         });
         return;
       }
+
+      // GSAP entrance for "Proof of Learning" heading, lime rule & subtitle
+      const headerTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 78%",
+          once: true,
+        },
+      });
+
+      headerTl
+        .fromTo(
+          ".cert-eyebrow",
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+          0
+        )
+        .fromTo(
+          ".cert-title-word",
+          { yPercent: 115, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.08,
+            ease: "power3.out",
+          },
+          0.08
+        )
+        .fromTo(
+          ".cert-title-rule",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.7, ease: "power3.inOut" },
+          0.25
+        )
+        .fromTo(
+          ".cert-subtitle",
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
+          0.32
+        );
 
       // Initialize all 6 cards, pins, shadows & connectors hidden (no tilt/rotation)
       CERTIFICATES_LIST.forEach((_, idx) => {
@@ -352,8 +403,9 @@ export function CertificatesSection() {
           scrollTrigger: {
             trigger: section,
             start: "top 15%",
-            end: "bottom bottom",
-            scrub: 0.8,
+            end: () => `+=${Math.round(window.innerHeight * 2.95)}`,
+            scrub: true,
+            invalidateOnRefresh: true,
           },
         });
 
@@ -556,13 +608,9 @@ export function CertificatesSection() {
       ref={sectionRef}
       onMouseMove={handleMouseMove}
       aria-label="Certificates timeline"
-      className={`relative z-[4] -mt-6 overflow-clip rounded-t-[24px] rounded-b-[28px] bg-[#ffffff] text-[#18231d] shadow-[0_24px_60px_rgba(0,0,0,0.25)] ${
+      className={`relative z-[4] -mt-6 overflow-clip rounded-t-[24px] rounded-b-[28px] bg-[#ffffff] text-[#18231d] ${
         !reducedMotion && !isMobile ? "h-[440vh]" : "py-24"
       }`}
-      style={{
-        backgroundImage:
-          "repeating-linear-gradient(to bottom, transparent 0px, transparent 35px, rgba(24, 35, 29, 0.045) 35px, rgba(24, 35, 29, 0.045) 36px)",
-      }}
     >
       {/* Custom "View" Pill Cursor on Card Hover (Desktop, matching Works page) */}
       <motion.div
@@ -577,11 +625,15 @@ export function CertificatesSection() {
         <span className="type-body">View</span>
       </motion.div>
       <div
-        className={`rounded-t-[24px] rounded-b-[28px] ${
+        className={`rounded-t-[24px] rounded-b-[28px] bg-[#ffffff] ${
           !reducedMotion && !isMobile
-            ? "sticky top-0 h-[100vh] overflow-hidden px-5 md:px-10"
+            ? "sticky top-0 h-[100svh] transform-gpu overflow-hidden px-5 will-change-transform md:px-10"
             : "px-5 md:px-10"
         }`}
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(to bottom, transparent 0px, transparent 35px, rgba(24, 35, 29, 0.045) 35px, rgba(24, 35, 29, 0.045) 36px)",
+        }}
       >
         <div
           ref={panWrapperRef}
@@ -590,10 +642,26 @@ export function CertificatesSection() {
             !reducedMotion && !isMobile ? "pt-24 pb-16" : ""
           }`}
         >
-          {/* Section Heading (No 6/6 tag) */}
-          <div className="text-center">
-            <h2 className="type-h2 text-[#17231d]">Proof of Learning</h2>
-            <p className="type-h4 mt-2 text-[#5c5c5c]">
+          {/* Animated Section Heading */}
+          <div className="flex flex-col items-center text-center">
+            <span className="cert-eyebrow font-mono text-[11px] uppercase tracking-widest text-[#1a5241]">
+              [MILESTONES · CREDENTIALS]
+            </span>
+            <h2 className="type-h2 mt-2 flex flex-wrap justify-center gap-x-[0.26em] text-[#17231d]">
+              {["Proof", "of", "Learning"].map((word) => (
+                <span
+                  key={word}
+                  className="inline-block overflow-hidden py-[0.05em] align-bottom"
+                >
+                  <span className="cert-title-word inline-block">{word}</span>
+                </span>
+              ))}
+            </h2>
+            <span
+              aria-hidden="true"
+              className="cert-title-rule mt-3 block h-[3px] w-20 origin-center rounded-full bg-[#bfdb39]"
+            />
+            <p className="cert-subtitle type-h4 mt-3 max-w-[680px] text-[#5c5c5c]">
               Verified certificates &amp; hackathon milestones pinned in sequence.
             </p>
           </div>
