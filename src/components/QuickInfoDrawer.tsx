@@ -183,7 +183,7 @@ function DrawerContent({
               onClick={onClose}
               className="type-meta rounded-full border border-[#fafafa]/20 px-4 py-2 text-[#fafafa] transition-colors hover:border-[#bfdb39] hover:text-[#bfdb39]"
             >
-              Resume &nearr;
+              Resume ↗
             </Link>
           </div>
         </div>
@@ -251,7 +251,7 @@ function DrawerContent({
             {WORKS_PROJECTS.slice(0, 4).map((project, idx) => (
               <Link
                 key={project.id}
-                href="/works"
+                href={"/works?project=" + project.id}
                 onClick={onClose}
                 className="group flex items-center justify-between gap-4 py-3.5 transition-colors"
               >
@@ -264,7 +264,7 @@ function DrawerContent({
                   </span>
                 </div>
                 <span className="type-meta shrink-0 text-[#5c5c5c] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#17231d]">
-                  &nearr;
+                  ↗
                 </span>
               </Link>
             ))}

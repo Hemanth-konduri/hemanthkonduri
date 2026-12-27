@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, useScroll } from "framer-motion";
 import {
   CERTIFICATES_LIST,
-  SITE_INFO,
+  SITE_INFO, EDUCATION, EXPERIENCE,
   WORKS_PROJECTS,
 } from "@/data/portfolio";
 import { useSiteContext } from "./SmoothScrollProvider";
@@ -16,58 +16,15 @@ const EASE = [0.53, 0, 0.44, 1] as const;
 const PRINT_SAFE = "print:!opacity-100 print:![transform:none]";
 
 const SKILL_GROUPS = [
-  {
-    category: "Languages",
-    items: ["TypeScript", "JavaScript (ES6+)", "Python", "C / C++", "SQL", "Go"],
-  },
-  {
-    category: "Frontend & Motion",
-    items: [
-      "Next.js (App Router)",
-      "React 19",
-      "Tailwind CSS",
-      "GSAP & ScrollTrigger",
-      "Lenis",
-      "Framer Motion",
-    ],
-  },
-  {
-    category: "Backend & Databases",
-    items: [
-      "Node.js",
-      "PostgreSQL (Neon)",
-      "Redis",
-      "REST APIs",
-      "Server-Sent Events",
-      "Nodemailer / SMTP",
-    ],
-  },
-  {
-    category: "Tools & Infrastructure",
-    items: ["Docker", "Git & GitHub", "Linux", "AWS Basics", "Vercel", "Postman"],
-  },
-] as const;
-
-const EDUCATION_LIST = [
-  {
-    degree: "B.Tech in Computer Science & Engineering",
-    institution: "Your University / Institute Name",
-    period: "2023 — 2027 (Expected)",
-    score: "CGPA: 8.8 / 10",
-    details:
-      "Relevant Coursework: Data Structures & Algorithms, Operating Systems, DBMS, Computer Networks, Software Engineering.",
-  },
-  {
-    degree: "Higher Secondary (Class XII · MPC & CS)",
-    institution: "Your Junior College / School Name",
-    period: "2021 — 2023",
-    score: "Percentage: 94%",
-    details: "Core Focus: Mathematics, Physics, Computer Science Fundamentals.",
-  },
-] as const;
+  {category: "Languages", items: ["Java", "Python", "JavaScript", "TypeScript"]},
+  {category: "Frontend", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS"]},
+  {category: "Backend & Databases", items: ["Node.js", "Express", "REST APIs", "JWT", "MongoDB", "MySQL", "PostgreSQL", "Supabase"]},
+  {category: "Cloud & Tools", items: ["AWS", "Google Cloud", "Git", "Docker", "Postman", "Figma"]},
+];
+const EDUCATION_LIST = [EDUCATION];
 
 const SECTIONS = [
-  { id: "education", number: "01", label: "Education" },
+  { id: "education", number: "01", label: "Education & experience" },
   { id: "skills", number: "02", label: "Technical Skills" },
   { id: "projects", number: "03", label: "Engineering Projects" },
   { id: "certifications", number: "04", label: "Certifications" },
@@ -184,7 +141,7 @@ export function ResumeClient() {
               transition={{ delay: 0.45, duration: 0.6 }}
               className="type-body mt-4 text-[#3b3b3b]"
             >
-              Updated for 2026–27 SWE Internship Applications
+              Available for internships and freelance projects
             </motion.p>
           </div>
 
@@ -194,12 +151,13 @@ export function ResumeClient() {
             transition={{ delay: 0.55, duration: 0.6 }}
             className="flex flex-wrap items-center gap-3"
           >
+            <a href={SITE_INFO.resumeUrl} download className="type-meta rounded-full bg-[#bfdb39] px-5 py-3 text-[#18231d]">Download résumé (PDF)</a>
             <button
               type="button"
               onClick={() => window.print()}
               className="type-meta group inline-flex cursor-pointer items-center gap-3 rounded-full bg-[#18231d] py-2.5 pl-6 pr-2.5 text-[#fafafa] transition-colors duration-300 hover:bg-[#bfdb39] hover:text-[#18231d]"
             >
-              <span>Download / Print PDF</span>
+              <span>Print / Save PDF</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#bfdb39] text-[#18231d] transition-colors duration-300 group-hover:bg-[#18231d] group-hover:text-[#bfdb39]">
                 <svg
                   viewBox="0 0 16 16"
@@ -281,7 +239,7 @@ export function ResumeClient() {
                 <div className="max-w-[620px]">
                   <span className="type-meta inline-flex items-center gap-2.5 rounded-full bg-[#fafafa]/10 px-3.5 py-1.5 print:hidden">
                     <span className="h-2 w-2 rounded-full bg-[#bfdb39]" />
-                    Open to SWE Internships
+                    Open to internships and freelance projects
                   </span>
                   <h2 className="mt-5 text-[clamp(40px,6vw,88px)] font-normal leading-[0.95] tracking-[-0.04em] print:mt-0 print:text-[32px] print:leading-tight">
                     {SITE_INFO.brandName}
@@ -290,10 +248,7 @@ export function ResumeClient() {
                     Full-Stack Developer &amp; UI Engineer · 3rd-Year B.Tech CS
                   </p>
                   <p className="type-body mt-4 text-[#fafafa]/70 print:text-[12px] print:text-black">
-                    3rd-year Computer Science student building full-stack web
-                    applications, clean APIs, and 60fps motion interfaces with
-                    Next.js, TypeScript, PostgreSQL, GSAP, and Lenis.
-                  </p>
+                    Third-year B.Tech CSE student building full-stack applications with React, Next.js, TypeScript, Node.js and PostgreSQL.</p>
                 </div>
 
                 <div className="flex flex-col gap-2 md:items-end print:items-start print:text-[11px]">
@@ -304,8 +259,9 @@ export function ResumeClient() {
                     {SITE_INFO.email}
                   </a>
                   <span className="type-meta text-[#fafafa]/60 print:text-black">
-                    India
-                    <span className="hidden print:inline"> · Open to SWE Internships</span>
+                    {SITE_INFO.location}
+                    <br /><a href="tel:+918328534576">{SITE_INFO.phone}</a>
+                    <span className="hidden print:inline"> · Open to internships and freelance projects</span>
                   </span>
                   <div className="mt-2 flex flex-wrap gap-2 md:justify-end print:mt-0 print:gap-3">
                     {SITE_INFO.socials.map((soc) => (
@@ -325,7 +281,7 @@ export function ResumeClient() {
             </header>
 
             {/* 01 Education: timeline */}
-            <Section id="education" number="01" title="Education">
+            <Section id="education" number="01" title="Education & experience">
               <ol className="relative space-y-9 border-l border-[#18231d]/15 pl-6 print:space-y-3 print:border-0 print:pl-0">
                 {EDUCATION_LIST.map((edu) => (
                   <li key={edu.degree} className="relative">
@@ -350,6 +306,11 @@ export function ResumeClient() {
                   </li>
                 ))}
               </ol>
+              <div className="mt-7 border-t border-[#18231d]/15 pt-5">
+                <p className="type-meta text-[#1a5241]">{EXPERIENCE.period}</p>
+                <h4 className="type-h4 mt-2">{EXPERIENCE.role} · {EXPERIENCE.company}</h4>
+                <p className="type-body mt-2">{EXPERIENCE.description}</p>
+              </div>
             </Section>
 
             {/* 02 Skills: chips on screen, one clean line per group in print */}
@@ -430,7 +391,7 @@ export function ResumeClient() {
                       </a>
                     </div>
                     <p className="type-body mt-3 max-w-[640px] text-[#3b3b3b] md:pl-8 print:mt-1 print:pl-0 print:text-[11.5px]">
-                      {project.description}
+                      {project.summary}
                     </p>
                   </li>
                 ))}
@@ -449,7 +410,7 @@ export function ResumeClient() {
                       {cert.title}
                     </span>
                     <span className="type-micro mt-1 text-[#5c5c5c] print:text-[11px]">
-                      {cert.issuer} · {cert.date}
+                      {cert.issuer}
                     </span>
                   </li>
                 ))}

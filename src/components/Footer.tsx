@@ -117,7 +117,7 @@ export function Footer() {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#bfdb39]" />
           </span>
           <span className="type-meta text-[#fafafa]/90">
-            Open to SWE Internships
+            Open to internships and freelance work
             <span className="hidden sm:inline"> &amp; Collaborations</span>
           </span>
         </div>
@@ -150,7 +150,7 @@ export function Footer() {
       <div className="mx-auto my-auto grid w-full max-w-[1440px] grid-cols-1 items-end gap-5 py-4 lg:grid-cols-12 lg:gap-12 lg:py-6">
         <div className="lg:col-span-7">
           <p className="type-meta uppercase tracking-widest text-[#bfdb39]">
-            Hemanth · Full-Stack &amp; Motion UI
+            Hemanth Konduri · Full-stack developer
           </p>
           <h2 className="mt-2 max-w-[740px] text-[clamp(26px,4.9vw,70px)] font-normal leading-[1.08] tracking-[-0.04em] text-[#fafafa] md:mt-3">
             Have a role or product idea worth building together?

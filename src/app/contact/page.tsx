@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ContactClient } from "@/components/ContactClient";
 
 export const metadata: Metadata = {
-  title: "Hemanth • Contact",
+  title: "Hemanth Konduri • Contact",
   description:
-    "Get in touch with Hemanth for software engineering internships, full-stack builds, or collaborations.",
+    "Contact Hemanth Konduri for software engineering internships or freelance projects.",
 };
 
 export default function ContactPage() {

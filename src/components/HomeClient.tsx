@@ -26,7 +26,7 @@ const FOCUS_MODES = [
   {
     id: "frontend",
     step: "01",
-    heading: "Expressive interfaces at 60fps",
+    heading: "Responsive interfaces",
     summary:
       "Responsive layouts and scroll-driven choreography where every transition feels tactile and purposeful.",
     stack: ["Next.js", "React", "TypeScript", "GSAP", "Lenis", "Tailwind CSS"],
@@ -293,8 +293,14 @@ export function HomeClient() {
           )
           .fromTo(
             ".hero-photo-img",
-            { scale: 1.08 },
-            { scale: 1, duration: 0.48, ease: "power2.inOut" },
+            {
+              // Keep the face in the opening pill as the viewport changes.
+              transformOrigin: "50% 100%",
+              scale: () => (slot.offsetHeight * 3.8) / Math.min(img.clientHeight, img.clientWidth * 1.5),
+              x: () => slot.getBoundingClientRect().left + slot.offsetWidth / 2 - img.clientWidth / 2,
+              y: () => slot.getBoundingClientRect().top + slot.offsetHeight * 3.72 - img.clientHeight,
+            },
+            { scale: 1, x: 0, y: 0, duration: 0.48, ease: "power2.inOut" },
             0.04
           )
           .to(".hero-shade", { opacity: 1, duration: 0.24 }, 0.32)
@@ -433,7 +439,7 @@ export function HomeClient() {
             {!reducedMotion && (
               <div
                 ref={imgRef}
-                className="pointer-events-none absolute inset-0 z-20 will-change-[clip-path]"
+                className="pointer-events-none absolute inset-0 z-20 bg-[#c7cec7] will-change-[clip-path]"
               >
                 <Image
                   src={SITE_INFO.heroPortrait}
@@ -441,7 +447,7 @@ export function HomeClient() {
                   fill
                   priority
                   sizes="100vw"
-                  className="hero-photo-img object-cover object-[50%_25%] will-change-transform"
+                  className="hero-photo-img object-contain object-bottom will-change-transform"
                 />
                 <span className="hero-shade absolute inset-0 bg-gradient-to-t from-[#18231d]/85 via-[#18231d]/40 to-[#18231d]/25 opacity-0" />
               </div>
@@ -485,7 +491,7 @@ export function HomeClient() {
                       fill
                       priority
                       sizes="320px"
-                      className="object-cover object-[50%_25%]"
+                      className="bg-[#c7cec7] object-cover object-[50%_6%]"
                     />
                   )}
                 </span>
@@ -673,7 +679,7 @@ export function HomeClient() {
               {HOME_HORIZONTAL_WORKS.map((item) => (
                 <Link
                   key={item.id}
-                  href="/works"
+                  href={"/works?project=" + item.id}
                   className={`group relative flex-none overflow-hidden rounded-[18px] bg-[#123c2f]/20 shadow-lg transition-transform duration-700 ease-out hover:-translate-y-2 ${item.widthClass} ${item.aspectClass} ${item.offsetClass}`}
                 >
                   {item.type === "video" ? (
@@ -684,7 +690,7 @@ export function HomeClient() {
                       muted
                       playsInline
                       preload="metadata"
-                      className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                      className="h-full w-full object-contain"
                     />
                   ) : (
                     <Image
@@ -692,7 +698,7 @@ export function HomeClient() {
                       alt={item.alt}
                       fill
                       sizes="(max-width: 768px) 330px, 440px"
-                      className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                      className="object-contain"
                     />
                   )}
                 </Link>

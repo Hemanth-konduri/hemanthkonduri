@@ -17,6 +17,11 @@ export interface ProjectItem {
   locationYear: string;
   description: string;
   liveUrl: string;
+  sourceUrl: string;
+  summary: string;
+  challenge: string;
+  approach: string;
+  outcome: string;
   credits?: string;
   coverImage: string;
   coverAlt: string;
@@ -42,485 +47,330 @@ export interface TickerItem {
 }
 
 export type CertificateThemeVariant = "lime" | "emerald" | "sage" | "stone";
-export type IssuerLogoKey =
-  | "aws"
-  | "meta"
-  | "hackathon"
-  | "postman"
-  | "cloud"
-  | "opensource";
 
 export interface CertificateItem {
   id: string;
   number: string;
   title: string;
   issuer: string;
-  issuerKey: IssuerLogoKey;
-  date: string;
-  credentialId: string;
+  topic: string;
   description: string;
-  image: string;
-  verifyUrl: string;
   theme: CertificateThemeVariant;
   tiltDeg: number;
   side: "left" | "right";
 }
 
+const portrait = "/portfolio/images/hemanth-portrait.webp";
 export const SITE_INFO = {
-  brandName: "Hemanth",
-  title: "Hemanth • Full-Stack Developer & UI Engineer",
-  description:
-    "3rd-year Computer Science student building full-stack web applications, scalable APIs, and motion-rich interfaces.",
-  email: "hemanth.dev@example.com",
+  brandName: "Hemanth Konduri",
+  title: "Hemanth Konduri • Full-Stack Developer in Rajahmundry",
+  description: "Third-year B.Tech CSE student at Godavari Global University in Rajahmundry, India. Available for internships and freelance projects.",
+  email: "kondurihemanth62@gmail.com",
+  phone: "+91 83285 34576",
+  location: "Rajahmundry, Andhra Pradesh, India",
   copyright: "©2026",
-  locationBadge: "3rd-Year CS Student · Building Worldwide",
+  locationBadge: "Rajahmundry, India · Third-year CSE student",
   heroHeadlineLine1: "Full-Stack",
   heroHeadlineLine2: "Developer",
-  heroSubtext:
-    "3rd-year CS student building scalable web apps & motion-driven UI",
-  heroRoleCaption: "Developer / UI engineer",
-  heroPortrait: "/portfolio image.png",
-  footerPortrait: "/portfolio image.png",
-  aboutPortrait: "/portfolio image.png",
-  reelVideo:
-    "https://framerusercontent.com/assets/nkMLRFn5SpFptEj8CoBM6JrYM34.mp4",
-  resumeOrTemplateUrl: "/works",
+  heroSubtext: "Third-year CSE student building web apps for booking appointments, ordering food and keeping in touch.",
+  heroRoleCaption: "Full-stack developer",
+  heroPortrait: portrait,
+  footerPortrait: portrait,
+  aboutPortrait: portrait,
+  resumeUrl: "/portfolio/Hemanth_Konduri_Resume-2027.pdf",
   socials: [
-    { label: "GitHub", short: "GH", href: "https://github.com/" },
-    { label: "LinkedIn", short: "IN", href: "https://linkedin.com/" },
-    { label: "X", short: "X", href: "https://x.com/" },
+    { label: "GitHub", short: "GH", href: "https://github.com/Hemanth-konduri" },
+    { label: "LinkedIn", short: "IN", href: "https://www.linkedin.com/in/hemanth-konduri/" },
   ],
+};
+
+export const EDUCATION = {
+  degree: "B.Tech in Computer Science and Engineering",
+  institution: "Godavari Global University, Rajahmundry, Andhra Pradesh",
+  period: "2024 — Present",
+  score: "Third year",
+  details: "Currently working on Breev, a messaging app with group chats, polls and voice and video calls.",
+};
+
+export const EXPERIENCE = {
+  role: "Full Stack Development Intern",
+  company: "Cognifyz Technologies",
+  period: "April – May 2026 · Remote",
+  description: "Developed five full-stack modules with Node.js, Express and PostgreSQL. Secured eight REST API endpoints with JWT authentication and built six responsive pages with client-side and server-side form validation.",
 };
 
 export const QUICK_INFO_DATA = {
-  intro:
-    "3rd-year B.Tech Computer Science student passionate about full-stack engineering, clean architecture, and interactive web motion.",
-  services: [
-    "Full-Stack Web Apps",
-    "Frontend & Motion UI",
-    "REST & GraphQL APIs",
-    "Database Modeling",
-    "Cloud & CI/CD",
-    "System Design",
-  ],
-  tools: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Node.js",
-    "PostgreSQL",
-    "Tailwind CSS",
-    "GSAP",
-    "Lenis",
-    "Framer Motion",
-    "Docker",
-    "AWS",
-  ],
-  worksIndex: [
-    { name: "DevFlow Studio", year: "[2026]", href: "/works" },
-    { name: "PulseDB Monitor", year: "[2025]", href: "/works" },
-    { name: "CampusSync AI", year: "[2025]", href: "/works" },
-    { name: "CloudMesh CLI", year: "[2024]", href: "/works" },
-  ],
+  intro: SITE_INFO.description,
+  services: ["Full-stack web apps", "Responsive interfaces", "REST APIs", "Real-time messaging", "Database design", "Interactive motion"],
+  tools: ["React", "Next.js", "TypeScript", "Node.js", "Express", "PostgreSQL", "MongoDB", "Docker", "Git"],
 };
-
-export const HOME_HORIZONTAL_WORKS: ShowcaseItem[] = [
-  {
-    id: "work-1",
-    type: "image",
-    src: "https://framerusercontent.com/images/IklMuuZoQb7lMAGk9Q3vadE2Lbw.png?width=2731&height=4096",
-    alt: "DevFlow interactive workspace UI",
-    widthClass: "w-[260px] md:w-[320px]",
-    aspectClass: "aspect-[2/3]",
-    offsetClass: "mt-0",
-  },
-  {
-    id: "work-2",
-    type: "video",
-    src: "https://framerusercontent.com/assets/VqdqLMybwzFPePa7dN2k4zp4To.mp4",
-    alt: "Motion system & micro-interaction demo",
-    widthClass: "w-[320px] md:w-[440px]",
-    aspectClass: "aspect-[4/3]",
-    offsetClass: "mt-16",
-  },
-  {
-    id: "work-3",
-    type: "image",
-    src: "https://framerusercontent.com/images/VWJ3RtDDax4VGMq0kt3SJEsDo.webp?width=4016&height=6016",
-    alt: "Minimalist visual identity system",
-    widthClass: "w-[240px] md:w-[290px]",
-    aspectClass: "aspect-[2/3]",
-    offsetClass: "-mt-8",
-  },
-  {
-    id: "work-4",
-    type: "video",
-    src: "https://framerusercontent.com/assets/4Hj42diOmSerwRZbKbPt9v9kdq8.mp4",
-    alt: "Full-stack product dashboard animation",
-    widthClass: "w-[340px] md:w-[480px]",
-    aspectClass: "aspect-[16/10]",
-    offsetClass: "mt-8",
-  },
-  {
-    id: "work-7",
-    type: "image",
-    src: "https://framerusercontent.com/images/sxKqSIqa8G1m6UReiXyzbXcwiLA.jpg?width=2000&height=2666",
-    alt: "Mobile-first web app interface",
-    widthClass: "w-[270px] md:w-[340px]",
-    aspectClass: "aspect-[3/4]",
-    offsetClass: "-mt-10",
-  },
-  {
-    id: "work-6",
-    type: "image",
-    src: "https://framerusercontent.com/images/cCGilJr9mhid0I2gKBqI36owCUM.jpg?width=5760&height=3840",
-    alt: "Tablet developer tool mockup",
-    widthClass: "w-[330px] md:w-[430px]",
-    aspectClass: "aspect-[3/2]",
-    offsetClass: "mt-14",
-  },
-  {
-    id: "work-5",
-    type: "video",
-    src: "https://framerusercontent.com/assets/e9Cqe9ThJUdVFlW38wjlIgYK5U.mp4",
-    alt: "Interactive shader and animation study",
-    widthClass: "w-[300px] md:w-[380px]",
-    aspectClass: "aspect-[4/3]",
-    offsetClass: "-mt-6",
-  },
-  {
-    id: "work-8",
-    type: "image",
-    src: "https://framerusercontent.com/images/UAR4o9epjGDcb82UC27HQs5KdSY.png?width=1600&height=1200",
-    alt: "Component architecture overview",
-    widthClass: "w-[300px] md:w-[390px]",
-    aspectClass: "aspect-[4/3]",
-    offsetClass: "mt-10",
-  },
-  {
-    id: "work-9",
-    type: "image",
-    src: "https://framerusercontent.com/images/QCPDRXKEUobZMEdfKC7BqigiLE.jpg?width=4006&height=6009",
-    alt: "Editorial typography exploration",
-    widthClass: "w-[230px] md:w-[270px]",
-    aspectClass: "aspect-[2/3]",
-    offsetClass: "-mt-4",
-  },
-];
 
 export const WORKS_PROJECTS: ProjectItem[] = [
   {
-    id: "project-05",
-    slug: "devflow-studio",
-    title: "DevFlow Studio",
-    role: "Next.js · TypeScript · WebSockets",
-    services: ["Full-Stack Engineering", "Realtime UI"],
-    locationYear: "Personal Project (2026)",
-    description:
-      "A collaborative browser IDE and API sandbox built with Next.js, TypeScript, and WebSockets—supporting live multi-cursor editing and instant container previews.",
-    liveUrl: "https://devflow-studio.vercel.app",
-    coverImage:
-      "https://framerusercontent.com/images/mB61Ll4f6TnRfS9cyylojFeA.jpg?width=5304&height=7952",
-    coverAlt: "DevFlow Studio collaborative workspace preview.",
-    gallery: [
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/mB61Ll4f6TnRfS9cyylojFeA.jpg?width=5304&height=7952",
-        alt: "DevFlow Studio mobile view",
-      },
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/i9xu4k6yOPrHqvjRJz1I2ZRA1U.jpg",
-        alt: "DevFlow Studio workspace spread",
-      },
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/pkq7VWPPBn9QNCniTOVqVclZ4Rw.jpg",
-        alt: "DevFlow Studio component library",
-      },
+    "id": "turno",
+    "slug": "turno",
+    "title": "Turno",
+    "role": "full-stack developer",
+    "services": [
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "Socket.IO",
+      "GSAP"
     ],
+    "locationYear": "2026",
+    "summary": "A multi-tenant appointment, live queue and membership platform for service businesses.",
+    "description": "Turno powers salons, clinics and gyms with dedicated management portals alongside a consumer discovery and booking experience. Built as a multi-tenant monorepo with PostgreSQL row-level security, real-time queue updates, waitlist offers, custom business subdomains and WebAuthn passkey auth.",
+    "challenge": "Local service businesses often juggle disconnected tools for bookings, walk-in queues, staff schedules and payments.",
+    "approach": "Architected a Next.js and NestJS monorepo using PostgreSQL 16 RBAC + RLS, pg-boss background jobs, Socket.IO live queues and Razorpay webhooks.",
+    "outcome": "Unified tenant-isolated portals and instant consumer booking in one scalable SaaS.",
+    "liveUrl": "https://turno-three-ecru.vercel.app/",
+    "sourceUrl": "https://github.com/Hemanth-konduri/turno",
+    "credits": "saas platform",
+    "coverImage": "/portfolio/images/turno-01-home-1920.webp",
+    "coverAlt": "Turno appointment booking homepage",
+    "gallery": [
+      {
+        "type": "image",
+        "src": "/portfolio/images/turno-01-home-1920.webp",
+        "alt": "Turno appointment booking homepage"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/turno-02-live-1920.webp",
+        "alt": "Turno live queue and wait time"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/turno-03-business-1920.webp",
+        "alt": "Turno booking and queue management for businesses"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/turno-04-tools-1920.webp",
+        "alt": "Turno business tools"
+      }
+    ]
   },
   {
-    id: "project-04",
-    slug: "campussync-ai",
-    title: "CampusSync AI",
-    role: "React · Node.js · PostgreSQL",
-    services: ["Backend Architecture", "Frontend Motion"],
-    locationYear: "Hackathon Winner (2025)",
-    description:
-      "Smart campus timetable, study-group matcher, and lecture summarizer built in 36 hours using React, Express, PostgreSQL, and vector search.",
-    liveUrl: "https://campussync-ai.vercel.app",
-    coverImage:
-      "https://framerusercontent.com/images/qft0sNhYNmbcISfBSNVyBg3219M.jpg?width=2000&height=2666",
-    coverAlt: "CampusSync AI student platform showcase.",
-    gallery: [
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/qft0sNhYNmbcISfBSNVyBg3219M.jpg?width=2000&height=2666",
-        alt: "CampusSync AI cover",
-      },
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/sxKqSIqa8G1m6UReiXyzbXcwiLA.jpg",
-        alt: "CampusSync AI mobile schedules",
-      },
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/Cq4ZyPGDDYxFn7kQyGBfISJE.jpg",
-        alt: "CampusSync AI visual system",
-      },
+    "id": "qbowl",
+    "slug": "qbowl",
+    "title": "The Q Bowl",
+    "role": "full-stack developer",
+    "services": [
+      "Next.js",
+      "TypeScript",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "Supabase",
+      "Leaflet"
     ],
+    "locationYear": "2026",
+    "summary": "An end-to-end food ordering and meal subscription platform built for a cloud kitchen.",
+    "description": "The Q Bowl brings customer ordering, meal subscriptions, delivery partner workflows and kitchen administration into a single platform. Customers browse macro-detailed bowls and pin GPS delivery locations within a 15km Leaflet zone while riders verify handoffs with QR scanning.",
+    "challenge": "Single-brand cloud kitchens need custom subscriptions, zone-checked delivery and rider handoff without high marketplace fees.",
+    "approach": "Built customer storefronts, delivery partner views and an admin console backed by Drizzle ORM, PostgreSQL, Supabase Storage, Razorpay and QR verification.",
+    "outcome": "Streamlined kitchen-to-doorstep operations with real-time order tracking and automated billing.",
+    "liveUrl": "https://the-q-bowl-qjcg.vercel.app/",
+    "sourceUrl": "https://github.com/Hemanth-konduri/the-q-bowl",
+    "credits": "e-commerce platform",
+    "coverImage": "/portfolio/images/qbowl-01-hero-1920.webp",
+    "coverAlt": "The Q Bowl homepage",
+    "gallery": [
+      {
+        "type": "image",
+        "src": "/portfolio/images/qbowl-01-hero-1920.webp",
+        "alt": "The Q Bowl homepage"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/qbowl-02-storefront-1920.webp",
+        "alt": "Online ordering storefront"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/qbowl-03-menu-1920.webp",
+        "alt": "Food menu and bowl options"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/qbowl-04-onboarding-1920.webp",
+        "alt": "The Q Bowl onboarding"
+      }
+    ]
   },
   {
-    id: "project-03",
-    slug: "motion-portfolio-engine",
-    title: "Motion Portfolio Kit",
-    role: "GSAP · Lenis · Framer Motion",
-    services: ["Creative Development", "Animation System"],
-    locationYear: "Open Source (2025)",
-    description:
-      "An interactive creative-developer showcase pairing Lenis smooth scrolling, GSAP ScrollTrigger horizontal rails, and accessible Framer Motion transitions.",
-    liveUrl: "https://motion-portfolio-kit.vercel.app",
-    coverImage:
-      "https://framerusercontent.com/images/cqp62wPuBm8NzpnOvVuNdNKJA.jpg?width=2000&height=1585",
-    coverAlt: "Motion Portfolio Kit desktop interface.",
-    gallery: [
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/cqp62wPuBm8NzpnOvVuNdNKJA.jpg?width=2000&height=1585",
-        alt: "Motion Portfolio Kit cover",
-      },
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/MlkoFQEY8nDnIcs575LGgyPid8.jpg",
-        alt: "Motion Portfolio Kit desktop views",
-      },
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/RBpI2GzBIcpGpLdrJrDm5iKllh0.webp",
-        alt: "Motion Portfolio Kit dark layout",
-      },
+    "id": "breev",
+    "slug": "breev",
+    "title": "Breev",
+    "role": "full-stack developer",
+    "services": [
+      "React",
+      "TypeScript",
+      "Socket.IO",
+      "Express",
+      "PostgreSQL",
+      "Capacitor"
     ],
+    "locationYear": "2026",
+    "summary": "A full-featured messaging app with voice/video calling and digital letters for special people.",
+    "description": "Breev combines real-time messaging and group voice/video calls with a personal space to write and send keepsake digital letters. It includes audio noise suppression, call history, push notifications, S3-compatible media storage and native Android/iOS packaging via Capacitor.",
+    "challenge": "Everyday chat apps optimize for speed alone and lack a thoughtful way to share meaningful long-form messages alongside live calls.",
+    "approach": "Engineered a React, Express and Socket.IO stack with Drizzle ORM, PostgreSQL, Web Audio noise suppression, jsPDF exports and Capacitor v8 mobile targets.",
+    "outcome": "Delivers low-latency messaging, clear voice calls and printable keepsake letters across web and mobile.",
+    "liveUrl": "https://breev-chat.vercel.app/",
+    "sourceUrl": "https://github.com/Hemanth-konduri/breev",
+    "credits": "web & mobile app",
+    "coverImage": "/portfolio/images/breev-01-home-1920.webp",
+    "coverAlt": "Breev messaging homepage",
+    "gallery": [
+      {
+        "type": "image",
+        "src": "/portfolio/images/breev-01-home-1920.webp",
+        "alt": "Breev messaging homepage"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/breev-02-chat-1920.webp",
+        "alt": "Breev conversation screen"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/breev-03-login-1920.webp",
+        "alt": "Breev sign-in screen"
+      }
+    ]
   },
   {
-    id: "project-02",
-    slug: "pulsedb-monitor",
-    title: "PulseDB Monitor",
-    role: "Go · Redis · Tailwind CSS",
-    services: ["Telemetry Engine", "Dashboard UI"],
-    locationYear: "Systems Project (2024)",
-    description:
-      "Lightweight query profiler and latency visualizer for PostgreSQL and Redis clusters, streaming sub-second metrics over Server-Sent Events.",
-    liveUrl: "https://pulsedb-monitor.vercel.app",
-    coverImage:
-      "https://framerusercontent.com/images/ne7BghWd3tNvZWSCwy3fO6JA.jpg?width=4016&height=6016",
-    coverAlt: "PulseDB Monitor identity and interface preview.",
-    gallery: [
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/ne7BghWd3tNvZWSCwy3fO6JA.jpg?width=4016&height=6016",
-        alt: "PulseDB Monitor branding",
-      },
-      {
-        type: "video",
-        src: "https://framerusercontent.com/assets/fWwQCRCAyG0sDfmuWnoMeHmJck.mp4",
-        alt: "PulseDB Monitor live stream prototype",
-      },
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/eICUYjxh7i8NGTON8qLBmGxN8.jpg",
-        alt: "PulseDB Monitor UI cards",
-      },
+    "id": "awwwards",
+    "slug": "awwwards",
+    "title": "Zentry Showcase",
+    "role": "frontend & motion developer",
+    "services": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "GSAP",
+      "Express",
+      "Nodemailer"
     ],
+    "locationYear": "2025",
+    "summary": "An Awwwards-inspired metagame landing page with scroll-scrubbed video masks and 3D tilt cards.",
+    "description": "Inspired by Zentry’s play-economy universe, the site opens with full-viewport hero videos framed inside a scroll-scrubbed polygonal clip-path and a hover-to-cycle mini video preview. Alternating obsidian and lavender sections showcase a 3D perspective bento grid, animated title reveals, a toggleable audio equalizer navbar and a working contact transmission backend.",
+    "challenge": "Recreating Awwwards-grade scroll choreography and responsive video transitions without dropping frames.",
+    "approach": "Combined React and Tailwind CSS with GSAP ScrollTrigger timelines, mouse-driven 3D BentoTilt cards, custom clip-path masks and an Express/Nodemailer endpoint.",
+    "outcome": "Smooth 60fps scroll choreography with interactive audio, live UTC status bar and transmission form.",
+    "liveUrl": "https://awwwards-pi-six.vercel.app/",
+    "sourceUrl": "https://github.com/Hemanth-konduri/awwwards",
+    "credits": "interactive showcase",
+    "coverImage": "/portfolio/images/awwwards-01-hero-1920.webp",
+    "coverAlt": "Zentry showcase opening screen",
+    "gallery": [
+      {
+        "type": "image",
+        "src": "/portfolio/images/awwwards-01-hero-1920.webp",
+        "alt": "Zentry showcase opening screen"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/awwwards-02-features-1920.webp",
+        "alt": "Interactive feature cards"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/awwwards-03-story-1920.webp",
+        "alt": "Zentry story section"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/awwwards-04-footer-1920.webp",
+        "alt": "Zentry footer"
+      }
+    ]
   },
   {
-    id: "project-01",
-    slug: "cloudmesh-deploy",
-    title: "CloudMesh Deploy",
-    role: "Docker · AWS · Next.js",
-    services: ["Cloud Infrastructure", "CLI & Web Console"],
-    locationYear: "Capstone Build (2024)",
-    description:
-      "Zero-config student deployment console that packages Node and Python microservices into Docker containers and provisions AWS endpoints with live build logs.",
-    liveUrl: "https://cloudmesh-deploy.vercel.app",
-    credits: "Built as 3rd-Year Cloud Systems Project",
-    coverImage:
-      "https://framerusercontent.com/images/qvgH8OERZhL7QZzV8cRlny0.jpg?width=8000&height=6000",
-    coverAlt: "CloudMesh Deploy platform overview.",
-    gallery: [
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/qvgH8OERZhL7QZzV8cRlny0.jpg?width=8000&height=6000",
-        alt: "CloudMesh Deploy cover",
-      },
-      {
-        type: "video",
-        src: "https://framerusercontent.com/assets/OXgrWaffxHr4LqSnx1ocNimwPs8.mp4",
-        alt: "CloudMesh Deploy pipeline animation",
-      },
-      {
-        type: "image",
-        src: "https://framerusercontent.com/images/3VwIVCQF6tfOBn5yrPhYBvtMK0.jpg",
-        alt: "CloudMesh Deploy design system",
-      },
+    "id": "expense",
+    "slug": "expense",
+    "title": "SpendSmart",
+    "role": "full-stack developer",
+    "services": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Express",
+      "MongoDB",
+      "Mongoose"
     ],
+    "locationYear": "2025",
+    "summary": "A clean personal expense tracker for logging daily spending and monitoring budgets.",
+    "description": "SpendSmart pairs a zero-framework vanilla HTML, CSS and JavaScript interface with a lightweight Express and MongoDB API. Users can record, categorize and review everyday transactions quickly without spreadsheet overhead.",
+    "challenge": "Most budgeting tools feel cluttered for quick daily expense logging.",
+    "approach": "Built a responsive vanilla JS client connected to a Mongoose-backed Express REST service with CORS and environment configuration.",
+    "outcome": "Fast, distraction-free entry and persistent expense history across sessions.",
+    "liveUrl": "https://expense-tracker-pi-bay-99.vercel.app/",
+    "sourceUrl": "https://github.com/Hemanth-konduri/expense-tracker",
+    "credits": "web app",
+    "coverImage": "/portfolio/images/expense-01-dashboard-1920.webp",
+    "coverAlt": "SpendSmart expense dashboard",
+    "gallery": [
+      {
+        "type": "image",
+        "src": "/portfolio/images/expense-01-dashboard-1920.webp",
+        "alt": "SpendSmart expense dashboard"
+      }
+    ]
   },
+  {
+    "id": "folio",
+    "slug": "folio",
+    "title": "Hemanth Konduri · Portfolio",
+    "role": "designer & developer",
+    "services": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "GSAP",
+      "Lenis"
+    ],
+    "locationYear": "2026",
+    "summary": "An editorial Swiss-inspired portfolio with deep green surfaces, marquees and an interactive web CV.",
+    "description": "Built with Next.js App Router, GSAP ScrollTrigger and Lenis smooth scrolling, this portfolio contrasts warm off-white hero typography with deep forest-green case study bands. It includes filterable project archives, an interactive resume view, proof-of-learning pinboards and a Neon Postgres contact workflow.",
+    "challenge": "Balancing expressive motion, oversized editorial typography and structured engineering case studies in one cohesive site.",
+    "approach": "Implemented custom Framer Motion and GSAP timelines, Lenis scrolling, Neon serverless Postgres storage and Nodemailer contact handling.",
+    "outcome": "Cohesive multi-page developer showcase with smooth transitions and printable resume support.",
+    "liveUrl": "https://hemanthkonduri-gules.vercel.app/",
+    "sourceUrl": "https://github.com/Hemanth-konduri/hemanthkonduri",
+    "credits": "portfolio website",
+    "coverImage": "/portfolio/images/old-folio-1920.webp",
+    "coverAlt": "Previous portfolio homepage",
+    "gallery": [
+      {
+        "type": "image",
+        "src": "/portfolio/images/old-folio-1920.webp",
+        "alt": "Previous portfolio homepage"
+      }
+    ]
+  }
 ];
 
+const offsets = ["mt-0", "mt-16", "-mt-8", "mt-8", "-mt-10", "mt-14"];
+export const HOME_HORIZONTAL_WORKS: ShowcaseItem[] = WORKS_PROJECTS.map((project, i) => ({
+  id: project.id,
+  type: "image",
+  src: project.coverImage,
+  alt: project.coverAlt,
+  widthClass: i % 2 ? "w-[320px] md:w-[480px]" : "w-[280px] md:w-[390px]",
+  aspectClass: i % 2 ? "aspect-[16/9]" : "aspect-[3/2]",
+  offsetClass: offsets[i],
+}));
+
+export const ABOUT_TICKER_ITEMS: TickerItem[] = HOME_HORIZONTAL_WORKS;
 export const CERTIFICATES_LIST: CertificateItem[] = [
-  {
-    id: "cert-01",
-    number: "01",
-    title: "Certificate Title Placeholder",
-    issuer: "Issuer Name · Placeholder",
-    issuerKey: "aws",
-    date: "2026",
-    credentialId: "CERT-ID-001",
-    description:
-      "Replace this placeholder with your real cloud, backend, or systems certification summary and key verified skills.",
-    image:
-      "https://framerusercontent.com/images/UAR4o9epjGDcb82UC27HQs5KdSY.png?width=1600&height=1200",
-    verifyUrl: "https://aws.amazon.com/certification/",
-    theme: "lime",
-    tiltDeg: -2.6,
-    side: "left",
-  },
-  {
-    id: "cert-02",
-    number: "02",
-    title: "Frontend / UI Specialization",
-    issuer: "Course Platform · Placeholder",
-    issuerKey: "meta",
-    date: "2025",
-    credentialId: "CERT-ID-002",
-    description:
-      "Replace with your verified frontend engineering, React, TypeScript, or UI architecture certificate details.",
-    image:
-      "https://framerusercontent.com/images/cqp62wPuBm8NzpnOvVuNdNKJA.jpg?width=2000&height=1585",
-    verifyUrl: "https://www.coursera.org/",
-    theme: "emerald",
-    tiltDeg: 2.4,
-    side: "right",
-  },
-  {
-    id: "cert-03",
-    number: "03",
-    title: "Hackathon Finalist / Award",
-    issuer: "Event Organizer · Placeholder",
-    issuerKey: "hackathon",
-    date: "2025",
-    credentialId: "CERT-ID-003",
-    description:
-      "Replace with your real hackathon achievement, team build description, and what problem your solution tackled.",
-    image:
-      "https://framerusercontent.com/images/qft0sNhYNmbcISfBSNVyBg3219M.jpg?width=2000&height=2666",
-    verifyUrl: "https://devfolio.co/",
-    theme: "sage",
-    tiltDeg: -2.1,
-    side: "left",
-  },
-  {
-    id: "cert-04",
-    number: "04",
-    title: "Database & API Fundamentals",
-    issuer: "Academy / Platform · Placeholder",
-    issuerKey: "postman",
-    date: "2025",
-    credentialId: "CERT-ID-004",
-    description:
-      "Replace with your real SQL, PostgreSQL, REST/GraphQL API, or backend certification details.",
-    image:
-      "https://framerusercontent.com/images/cCGilJr9mhid0I2gKBqI36owCUM.jpg?width=5760&height=3840",
-    verifyUrl: "https://academy.postman.com/",
-    theme: "stone",
-    tiltDeg: 2.8,
-    side: "right",
-  },
-  {
-    id: "cert-05",
-    number: "05",
-    title: "Cloud / DevOps Foundations",
-    issuer: "Cloud Provider · Placeholder",
-    issuerKey: "cloud",
-    date: "2024",
-    credentialId: "CERT-ID-005",
-    description:
-      "Replace with your real cloud infrastructure, Linux, Docker, or CI/CD credential details.",
-    image:
-      "https://framerusercontent.com/images/qvgH8OERZhL7QZzV8cRlny0.jpg?width=8000&height=6000",
-    verifyUrl: "https://cloud.google.com/certification",
-    theme: "lime",
-    tiltDeg: -2.4,
-    side: "left",
-  },
-  {
-    id: "cert-06",
-    number: "06",
-    title: "Algorithms & Open Source",
-    issuer: "Program / Community · Placeholder",
-    issuerKey: "opensource",
-    date: "2024",
-    credentialId: "CERT-ID-006",
-    description:
-      "Replace with your real data structures, competitive programming, or open-source contribution certificate.",
-    image:
-      "https://framerusercontent.com/images/IklMuuZoQb7lMAGk9Q3vadE2Lbw.png?width=2731&height=4096",
-    verifyUrl: "https://github.com/",
-    theme: "emerald",
-    tiltDeg: 2.2,
-    side: "right",
-  },
-];
-
-export const ABOUT_TICKER_ITEMS: TickerItem[] = [
-  {
-    id: "video-07",
-    type: "video",
-    src: "https://framerusercontent.com/assets/9YpAT1EwpMeVRY5nuhwGhBKMQig.mp4",
-    alt: "Motion showcase 01",
-  },
-  {
-    id: "video-02",
-    type: "video",
-    src: "https://framerusercontent.com/assets/o4pzqhMsOeiXrdKny9wVutbmGpg.mp4",
-    alt: "Motion showcase 02",
-  },
-  {
-    id: "video-01",
-    type: "image",
-    src: "https://framerusercontent.com/images/PqcaPWYThwqRH8WxbA2IFcYO8PA.jpg?width=5760&height=3840",
-    alt: "Web interface build",
-  },
-  {
-    id: "video-08",
-    type: "video",
-    src: "https://framerusercontent.com/assets/lMqrrdNNnguUzCafF94rwO8E7E.mp4",
-    alt: "Motion showcase 04",
-  },
-  {
-    id: "video-03",
-    type: "video",
-    src: "https://framerusercontent.com/assets/C3hyqtAXTvjiJh9MJABO3w79ik.mp4",
-    alt: "Motion showcase 05",
-  },
-  {
-    id: "video-06",
-    type: "image",
-    src: "https://framerusercontent.com/images/S6gnp1BrOQMsiC1ipJvC8wJlhw.jpg?width=6000&height=4000",
-    alt: "Editorial architecture layout",
-  },
-  {
-    id: "video-05",
-    type: "image",
-    src: "https://framerusercontent.com/images/isrrTlF1IiDA3r8TZI8OnTbo.jpg?width=2000&height=3000",
-    alt: "System design mockup",
-  },
-  {
-    id: "video-04",
-    type: "video",
-    src: "https://framerusercontent.com/assets/mEm01HwcM9yq7P82dFgadhv1fw.mp4",
-    alt: "Motion showcase 08",
-  },
+  { id: "oracle", number: "01", title: "AI Foundations", issuer: "Oracle", topic: "Artificial intelligence", description: "Foundations of artificial intelligence and machine learning.", theme: "lime", tiltDeg: -2.6, side: "left" },
+  { id: "postman", number: "02", title: "API Student Expert", issuer: "Postman", topic: "APIs", description: "Building, sending and testing HTTP requests in Postman.", theme: "emerald", tiltDeg: 2.4, side: "right" },
+  { id: "ibm", number: "03", title: "Enterprise Design Thinking Practitioner", issuer: "IBM", topic: "Design thinking", description: "Understanding user needs and testing ideas through prototypes.", theme: "sage", tiltDeg: -2.1, side: "left" },
 ];
 
 export const ABOUT_CAPABILITIES: CapabilityItem[] = [
@@ -535,14 +385,14 @@ export const ABOUT_CAPABILITIES: CapabilityItem[] = [
     number: "02",
     title: "Motion & Interactive UI",
     description:
-      "I craft fluid, responsive interfaces powered by GSAP, Lenis, and Framer Motion—balancing 60fps performance with expressive visual polish.",
+      "I craft fluid, responsive interfaces powered by GSAP, Lenis, and Framer Motion—with attention to performance and accessibility.",
     variant: "framer",
   },
   {
     number: "03",
     title: "Idea to Production",
     description:
-      "From hackathon prototypes to containerized cloud deployments on Docker and AWS, I ship reliable software ready for real users.",
+      "I use Git, Docker, Vercel and Render to take web projects from a local prototype to a live application.",
     variant: "execution",
   },
 ];

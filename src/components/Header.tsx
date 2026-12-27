@@ -156,7 +156,7 @@ export function Header() {
           duration: 0.45,
           ease: [0.65, -0.01, 0.38, 1],
         }}
-        className="pointer-events-none fixed inset-x-0 top-0 z-40 px-5 py-5 md:px-10 md:py-7 print:hidden"
+        className="pointer-events-none fixed inset-x-0 top-0 z-40 [body:has(main_[aria-modal=true])_&]:hidden px-5 py-5 md:px-10 md:py-7 print:hidden"
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
           {/* Brand monogram */}

@@ -149,7 +149,7 @@ export function CertificateCard({
                 color: palette.badgeText,
               }}
             >
-              {item.date}
+              Certificate
             </span>
           </div>
 
@@ -162,10 +162,10 @@ export function CertificateCard({
             {item.description}
           </p>
 
-          {/* Footer: Credential ID & Preview Action */}
+          {/* Footer: Topic and details */}
           <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#18231d]/10 pt-3">
             <span className="font-mono text-[11px] text-[#5c5c5c]">
-              {item.credentialId}
+              {item.topic}
             </span>
             <span className="type-micro inline-flex items-center gap-1 font-medium text-[#1a5241] transition-transform duration-200 group-hover:translate-x-0.5">
               <span>Inspect</span>

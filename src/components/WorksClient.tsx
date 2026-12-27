@@ -30,47 +30,25 @@ const EASE = [0.53, 0, 0.44, 1] as const;
 /* ------------------------------------------------------------------ */
 /* Content                                                             */
 /* ------------------------------------------------------------------ */
-const FILTERS = ["All", "Full-Stack", "Motion", "Systems"] as const;
+const FILTERS = ["All", "Full-Stack", "Motion", "Real-time"] as const;
 type Filter = (typeof FILTERS)[number];
 
 function matches(project: ProjectItem, filter: Filter): boolean {
   if (filter === "All") return true;
-  const hay = `${project.role} ${project.services.join(" ")}`.toLowerCase();
-  if (filter === "Full-Stack")
-    return hay.includes("next") || hay.includes("react") || hay.includes("full-stack");
-  if (filter === "Motion")
-    return hay.includes("gsap") || hay.includes("motion") || hay.includes("ui");
-  return (
-    hay.includes("go") ||
-    hay.includes("docker") ||
-    hay.includes("systems") ||
-    hay.includes("telemetry")
-  );
+  if (filter === "Full-Stack") return project.role === "full-stack developer";
+  if (filter === "Motion") return project.services.includes("GSAP");
+  return project.services.includes("Socket.IO");
 }
 
 const MANIFESTO_TEXT =
   "Good software feels effortless because the engineering underneath isn’t.";
 
-const EXPERIMENTS = [
-  {
-    code: "LAB // 01",
-    title: "Lenis × ScrollTrigger Kit",
-    note: "Zero-jitter sticky pinning and horizontal scroll choreography synced to a single GSAP ticker loop.",
-    stack: "GSAP · Lenis · TypeScript",
-  },
-  {
-    code: "LAB // 02",
-    title: "DPDP Consent Pipeline",
-    note: "Server-validated contact & data-rights API backed by Neon Postgres and Gmail App Password receipts.",
-    stack: "Next.js · Neon · Nodemailer",
-  },
-  {
-    code: "LAB // 03",
-    title: "SSE Query Telemetry",
-    note: "Sub-second stream viewer capturing slow SQL plans and Redis latency spikes without polling overhead.",
-    stack: "Go · PostgreSQL · SSE",
-  },
-] as const;
+const EXPERIMENTS = WORKS_PROJECTS.slice(0, 3).map((project, i) => ({
+  code: "LAB // 0" + (i + 1),
+  title: project.title,
+  note: project.approach,
+  stack: project.services.slice(0, 3).join(" · "),
+}));
 
 const TONES = [
   { panel: "bg-[#1a5241] text-[#fafafa]", chip: "border-[#fafafa]/25" },
@@ -80,7 +58,7 @@ const TONES = [
 
 const DISCIPLINE_ITEMS = [
   "Full-stack architecture",
-  "60fps GSAP motion",
+  "GSAP motion",
   "Lenis smooth scroll",
   "Serverless Postgres",
   "Clean REST APIs",
@@ -249,7 +227,7 @@ function Archive({
               alt=""
               fill
               sizes="280px"
-              className="object-cover"
+              className="object-contain"
             />
           </motion.div>
         ))}
@@ -360,7 +338,7 @@ function Archive({
                       alt={p.coverAlt}
                       fill
                       sizes="56px"
-                      className="object-cover"
+                      className="object-contain"
                     />
                   </span>
                   <span className="type-meta hidden w-8 shrink-0 tabular-nums text-[#5c5c5c] md:block">
@@ -766,6 +744,17 @@ export function WorksClient() {
     getReducedMotionServerSnapshot
   );
 
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("project");
+    const match = WORKS_PROJECTS.find(p => p.slug === slug);
+    if (!match) return;
+    const frame = requestAnimationFrame(() => {
+      setSelectedProject(match);
+      window.history.replaceState(null, "", "/works");
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   const total = WORKS_PROJECTS.length;
   const lastCardEndVh =
     TITLE_SCROLL_VH * 0.8 +
@@ -1024,7 +1013,7 @@ export function WorksClient() {
                     fill
                     priority={idx === 0}
                     sizes="(max-width: 1120px) 100vw, 1120px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
               </article>
@@ -1149,6 +1138,12 @@ export function WorksClient() {
                   <p className="type-h4 mt-3 max-w-[680px] text-[#17231d]">
                     {selectedProject.description}
                   </p>
+                  {(["challenge", "approach", "outcome"] as const).map(field => (
+                    <div key={field} className="mt-6">
+                      <h3 className="type-meta uppercase text-[#5c5c5c]">{field}</h3>
+                      <p className="type-body mt-2">{selectedProject[field]}</p>
+                    </div>
+                  ))}
                 </div>
 
                 <div className="md:col-span-5">
@@ -1174,6 +1169,10 @@ export function WorksClient() {
                       </div>
                     )}
                     <div className="flex items-center justify-between gap-6 py-4">
+                      <dt className="type-meta text-[#5c5c5c]">Source</dt>
+                      <dd><a href={selectedProject.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">GitHub ↗</a></dd>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 py-4 break-all">
                       <dt className="type-meta text-[#5c5c5c]">Live URL</dt>
                       <dd className="type-meta text-right">
                         <a
@@ -1200,7 +1199,7 @@ export function WorksClient() {
                         loop
                         muted
                         playsInline
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-contain"
                       />
                     ) : (
                       <Image
@@ -1208,7 +1207,7 @@ export function WorksClient() {
                         alt={selectedProject.gallery[0].alt}
                         fill
                         sizes="(max-width: 768px) 100vw, 1360px"
-                        className="object-cover"
+                        className="object-contain"
                       />
                     )}
                   </div>
@@ -1227,7 +1226,7 @@ export function WorksClient() {
                               loop
                               muted
                               playsInline
-                              className="h-full w-full object-cover"
+                              className="h-full w-full object-contain"
                             />
                           ) : (
                             <Image
@@ -1235,7 +1234,7 @@ export function WorksClient() {
                               alt={media.alt}
                               fill
                               sizes="(max-width: 768px) 100vw, 660px"
-                              className="object-cover"
+                              className="object-contain"
                             />
                           )}
                         </div>

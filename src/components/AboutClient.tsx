@@ -15,7 +15,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ABOUT_CAPABILITIES,
   CapabilityItem,
-  SITE_INFO,
+  SITE_INFO, EDUCATION, EXPERIENCE,
 } from "@/data/portfolio";
 import { ApproachValues } from "./ApproachValues";
 import { useSiteContext } from "./SmoothScrollProvider";
@@ -28,34 +28,15 @@ const PORTRAIT_TAGS = ["Full-stack", "Clean APIs", "Interactive UI"];
 
 const STUDENT_SNAPSHOT = [
   { label: "Degree", value: "B.Tech Computer Science" },
-  { label: "Year", value: "3rd Year · Class of 2027" },
-  { label: "Status", value: "Open to Internships & Collab", live: true },
+  { label: "Year", value: "Third year" },
+  { label: "Status", value: "Open to internships and freelance projects", live: true },
 ] as const;
 
-const EDUCATION_ITEMS = [
-  {
-    period: "2023 — 2027",
-    badge: "Ongoing · 3rd Year",
-    degree: "B.Tech in Computer Science & Engineering",
-    institution: "Your University / Institute Name",
-    score: "CGPA: 8.8 / 10",
-    highlights: [
-      "Data Structures & Algorithms",
-      "Operating Systems",
-      "DBMS",
-      "Computer Networks",
-      "Web Engineering",
-    ],
-  },
-  {
-    period: "2021 — 2023",
-    badge: "Completed",
-    degree: "Higher Secondary (Class XII · Science & CS)",
-    institution: "Your Junior College / School Name",
-    score: "Percentage: 94%",
-    highlights: ["Mathematics", "Physics", "Computer Science"],
-  },
-] as const;
+const EDUCATION_ITEMS = [{
+  ...EDUCATION,
+  badge: "Ongoing",
+  highlights: ["Full-stack development", "REST APIs", "Databases"],
+}];
 
 const TECH_STACK = [
   "Next.js",
@@ -478,7 +459,7 @@ export function AboutClient() {
   return (
     <div
       ref={rootRef}
-      className="relative rounded-b-[20px] bg-[#e9e8e8] text-[#18231d]"
+      className="relative overflow-x-clip rounded-b-[20px] bg-[#e9e8e8] text-[#18231d]"
     >
       {/* ===== 01 HERO + SNAPSHOT + TECH MARQUEE + YEAR-BY-YEAR JOURNEY ===== */}
       <section className="mx-auto max-w-[1440px] px-5 pt-32 pb-12 md:px-10 md:pt-44 md:pb-16">
@@ -529,7 +510,7 @@ export function AboutClient() {
                 className="type-meta inline-flex items-center gap-2 rounded-full border border-[#18231d]/20 bg-[#fafafa] px-4 py-2 text-[#17231d] transition-colors hover:border-[#bfdb39] hover:bg-[#bfdb39]"
               >
                 <span>Resume</span>
-                <span aria-hidden="true">&nearr;</span>
+                <span aria-hidden="true">↗</span>
               </Link>
             </motion.div>
           </div>
@@ -589,7 +570,7 @@ export function AboutClient() {
                   alt="Hemanth developer portrait"
                   fill
                   sizes="(max-width: 768px) 100vw, 420px"
-                  className="object-cover object-[50%_20%] transition-transform duration-[1200ms] group-hover:scale-[1.04]"
+                  className="object-contain object-bottom transition-transform duration-[1200ms] group-hover:scale-[1.04]"
                 />
               </div>
               <div className="absolute -right-2 bottom-10 flex flex-col items-end gap-2 md:-right-6">
@@ -614,12 +595,10 @@ export function AboutClient() {
             className="md:col-span-7 md:pl-6"
           >
             <h3 className="type-h3 text-[#17231d]">
-              3rd-year CS student building full-stack products, clean APIs, and
-              interactive web experiences.
+              I’m Hemanth Konduri, a full-stack developer based in {SITE_INFO.location}.
             </h3>
             <h4 className="type-h4 mt-7 max-w-[560px] text-[#3b3b3b]">
-              I combine software engineering fundamentals with modern UI
-              motion—turning complex ideas into fast, reliable applications.
+              {EDUCATION.details} I also worked as a {EXPERIENCE.role} at {EXPERIENCE.company} from April to May 2026.
             </h4>
           </motion.div>
         </div>

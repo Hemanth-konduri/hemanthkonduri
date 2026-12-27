@@ -8,7 +8,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react";
-import Image from "next/image";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -19,8 +19,8 @@ import {
 } from "framer-motion";
 import {
   CERTIFICATES_LIST,
-  CertificateItem,
-  IssuerLogoKey,
+  CertificateItem, SITE_INFO,
+
 } from "@/data/portfolio";
 import { CERTIFICATE_THEMES, CertificateCard } from "./CertificateCard";
 import { useSiteContext } from "./SmoothScrollProvider";
@@ -54,73 +54,6 @@ function getMobileServerSnapshot() {
 interface ConnectorPath {
   id: string;
   d: string;
-}
-
-function IssuerLogo({ issuerKey }: { issuerKey: IssuerLogoKey }) {
-  switch (issuerKey) {
-    case "aws":
-    case "cloud":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-          <path
-            d="M7.5 17H17C19.2 17 21 15.3 21 13.2C21 11.3 19.6 9.8 17.7 9.5C17 6.8 14.5 5 11.5 5C8.1 5 5.4 7.5 5.2 10.7C3.8 11.3 3 12.6 3 14.1C3 15.8 4.4 17 7.5 17Z"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    case "meta":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-          <path
-            d="M4.5 14.5C4.5 11.2 6.5 8.5 8.5 8.5C10.2 8.5 11.4 10.6 12 12C12.6 10.6 13.8 8.5 15.5 8.5C17.5 8.5 19.5 11.2 19.5 14.5C19.5 16.4 18.2 17.5 16.7 17.5C14.9 17.5 13.5 15.2 12 12.8C10.5 15.2 9.1 17.5 7.3 17.5C5.8 17.5 4.5 16.4 4.5 14.5Z"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    case "hackathon":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-          <path
-            d="M7 5H17V10C17 12.8 14.8 15 12 15C9.2 15 7 12.8 7 10V5ZM7 7H4.5C4.5 9.5 5.5 10.8 7 11M17 7H19.5C19.5 9.5 18.5 10.8 17 11M12 15V19M9 19H15"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    case "postman":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-          <path
-            d="M8 8L4 12L8 16M16 8L20 12L16 16M13.5 6.5L10.5 17.5"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    case "opensource":
-    default:
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-          <circle cx="7" cy="6" r="2" stroke="currentColor" strokeWidth="1.6" />
-          <circle cx="7" cy="18" r="2" stroke="currentColor" strokeWidth="1.6" />
-          <circle cx="17" cy="9" r="2" stroke="currentColor" strokeWidth="1.6" />
-          <path
-            d="M7 8V16M7 14C7 11.5 17 13 17 11"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
-  }
 }
 
 export function CertificatesSection() {
@@ -662,7 +595,7 @@ export function CertificatesSection() {
               className="cert-title-rule mt-3 block h-[3px] w-20 origin-center rounded-full bg-[#bfdb39]"
             />
             <p className="cert-subtitle type-h4 mt-3 max-w-[680px] text-[#5c5c5c]">
-              Verified certificates &amp; hackathon milestones pinned in sequence.
+              Certificates in artificial intelligence, APIs and design thinking.
             </p>
           </div>
 
@@ -805,16 +738,12 @@ export function CertificatesSection() {
                   {/* Top Bar: Circular Company Logo + Issuer + Number */}
                   <div className="flex items-center justify-between gap-4 border-b border-[#18231d]/10 pb-6">
                     <div className="flex items-center gap-3.5">
-                      {/* Small Circle Containing Company/Issuer Logo */}
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#18231d]/12 bg-[#ffffff] text-[#18231d] shadow-xs">
-                        <IssuerLogo issuerKey={selectedCert.issuerKey} />
-                      </div>
                       <div>
                         <p className="type-body-medium text-[#17231d]">
                           {selectedCert.issuer}
                         </p>
                         <p className="type-micro text-[#5c5c5c]">
-                          Issued {selectedCert.date}
+                          {selectedCert.topic}
                         </p>
                       </div>
                     </div>
@@ -829,7 +758,7 @@ export function CertificatesSection() {
                     </span>
                   </div>
 
-                  {/* Main Body: Title & Copy on Left + Small Square Certificate Image on Right */}
+                  {/* Certificate details */}
                   <div className="mt-7 flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
                     <div className="flex-1">
                       <h3 className="type-h3 text-[#17231d]">
@@ -840,52 +769,8 @@ export function CertificatesSection() {
                       </p>
                     </div>
 
-                    {/* Small Square Certificate Image */}
-                    <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-[18px] border border-[#18231d]/12 bg-[#ffffff] shadow-sm md:w-40">
-                      <Image
-                        src={selectedCert.image}
-                        alt={selectedCert.title}
-                        fill
-                        sizes="(max-width: 768px) 112px, 160px"
-                        className="object-cover"
-                      />
                     </div>
-                  </div>
-
-                  {/* Bottom Footer: Credential ID + View Credential Button */}
-                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#18231d]/12 pt-6">
-                    <div>
-                      <span className="type-micro block text-[#5c5c5c]">
-                        Credential ID
-                      </span>
-                      <span className="font-mono text-[13px] text-[#18231d]">
-                        {selectedCert.credentialId}
-                      </span>
-                    </div>
-
-                    <a
-                      href={selectedCert.verifyUrl}
-                      target={
-                        selectedCert.verifyUrl.startsWith("http")
-                          ? "_blank"
-                          : undefined
-                      }
-                      rel={
-                        selectedCert.verifyUrl.startsWith("http")
-                          ? "noopener noreferrer"
-                          : undefined
-                      }
-                      onClick={() => {
-                        if (!selectedCert.verifyUrl.startsWith("http")) {
-                          setSelectedCert(null);
-                        }
-                      }}
-                      className="type-meta inline-flex items-center gap-2 rounded-full bg-[#18231d] px-6 py-3 text-[#fafafa] transition-colors duration-200 hover:bg-[#bfdb39] hover:text-[#18231d]"
-                    >
-                      <span>View Credential</span>
-                      <span>↗</span>
-                    </a>
-                  </div>
+                  <a className="type-meta mt-6 inline-block underline" href={SITE_INFO.resumeUrl} download>Download résumé (PDF)</a>
                 </div>
               </div>
             </motion.div>

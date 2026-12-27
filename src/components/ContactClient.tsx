@@ -14,27 +14,15 @@ import {
   useMotionValue,
   useSpring,
 } from "framer-motion";
-import { SITE_INFO } from "@/data/portfolio";
+import { SITE_INFO, WORKS_PROJECTS } from "@/data/portfolio";
 import { useSiteContext } from "./SmoothScrollProvider";
 
 const CONTACT_IMAGES = [
-  { src: SITE_INFO.heroPortrait, alt: "Hemanth studio portrait" },
-  {
-    src: "https://framerusercontent.com/images/cqp62wPuBm8NzpnOvVuNdNKJA.jpg?width=2000&height=1585",
-    alt: "Interactive workspace showcase",
-  },
-  {
-    src: "https://framerusercontent.com/images/sxKqSIqa8G1m6UReiXyzbXcwiLA.jpg?width=2000&height=2666",
-    alt: "Mobile product design study",
-  },
-  {
-    src: "https://framerusercontent.com/images/cCGilJr9mhid0I2gKBqI36owCUM.jpg?width=5760&height=3840",
-    alt: "Tablet interface engineering",
-  },
+  { src: SITE_INFO.heroPortrait, alt: "Hemanth Konduri" },
+  ...WORKS_PROJECTS.slice(0,3).map(project => ({src:project.coverImage, alt:project.coverAlt})),
 ];
 
-// Edit these to match you.
-const AVAILABILITY = "Available for new projects";
+const AVAILABILITY = "Open to internships and freelance projects";
 const TIME_ZONE = "Asia/Kolkata";
 const TIME_LABEL = "IST";
 const MARQUEE_WORDS = [
@@ -352,7 +340,7 @@ export function ContactClient() {
                   textLength="496"
                   lengthAdjust="spacing"
                 >
-                  Available for new projects • Say hello •
+                  Internships &amp; freelance work • Say hello •
                 </textPath>
               </text>
             </motion.svg>
@@ -373,7 +361,7 @@ export function ContactClient() {
                     fill
                     priority
                     sizes="120px"
-                    className="object-cover object-[50%_24%]"
+                    className="object-contain"
                   />
                 </motion.span>
               </AnimatePresence>
@@ -430,6 +418,7 @@ export function ContactClient() {
                 </span>
               </a>
 
+              <p className="type-meta mt-4">{SITE_INFO.location} · <a href="tel:+918328534576">{SITE_INFO.phone}</a></p>
               <Magnetic
                 onClick={handleCopyEmail}
                 ariaLabel="Copy email address"
