@@ -243,6 +243,55 @@ export const WORKS_PROJECTS: ProjectItem[] = [
     ]
   },
   {
+    "id": "hr-portal",
+    "slug": "hr-portal",
+    "title": "HR Portal",
+    "role": "full-stack developer",
+    "services": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Recharts",
+      "Node.js",
+      "Express",
+      "MySQL",
+      "JWT"
+    ],
+    "locationYear": "2026",
+    "summary": "A workspace for attendance, leave requests, payslips and performance reviews.",
+    "description": "Employees can check in, request leave and view payslips. Managers can review attendance trends, approve requests and track performance in a separate dashboard. The dashboard images are illustrative mockups with sample data.",
+    "challenge": "Employees need access to their own records while managers need a team-wide view of attendance and pending requests.",
+    "approach": "Built separate employee and admin views with Next.js and Recharts, backed by an Express API, JWT authentication and MySQL.",
+    "outcome": "Visitors can explore both roles using read-only demo accounts without changing employee records.",
+    "liveUrl": "https://hr-portal-wvzh.onrender.com/",
+    "sourceUrl": "https://github.com/Hemanth-konduri/hr-portal",
+    "credits": "HR management platform",
+    "coverImage": "/portfolio/images/hr-01-overview-1920.webp",
+    "coverAlt": "Overview with sample payroll, attendance and leave charts",
+    "gallery": [
+      {
+        "type": "image",
+        "src": "/portfolio/images/hr-01-overview-1920.webp",
+        "alt": "Overview with sample payroll, attendance and leave charts"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/hr-02-attendance-1920.webp",
+        "alt": "Attendance dashboard with a sample seven-day trend"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/hr-03-performance-1920.webp",
+        "alt": "Sample performance reviews and rating distribution"
+      },
+      {
+        "type": "image",
+        "src": "/portfolio/images/hr-04-login-1920.webp",
+        "alt": "HR Portal sign-in with admin and employee demo options"
+      }
+    ]
+  },
+  {
     "id": "awwwards",
     "slug": "awwwards",
     "title": "Zentry Showcase",
@@ -355,7 +404,7 @@ export const WORKS_PROJECTS: ProjectItem[] = [
   }
 ];
 
-const offsets = ["mt-0", "mt-16", "-mt-8", "mt-8", "-mt-10", "mt-14"];
+const offsets = ["mt-0", "mt-16", "-mt-8", "mt-8", "-mt-10", "mt-14", "-mt-6"];
 export const HOME_HORIZONTAL_WORKS: ShowcaseItem[] = WORKS_PROJECTS.map((project, i) => ({
   id: project.id,
   type: "image",
